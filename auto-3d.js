@@ -1,7 +1,7 @@
-/* Auto · showroom 3D (three.js r128).
-   Modelos de carrocería genéricos (sin replicar el diseño de ningún fabricante), escalados a las medidas reales
-   de cada modelo. Modo "Afuera": girás alrededor del carro. Modo "Adentro": te sentás en la cabina y mirás
-   alrededor (arrastrar, o mover el teléfono). Todo el entorno es una noche de invierno en un parqueo de Toronto. */
+/* Auto · visor (three.js r128).
+   Modo foto (por defecto): las fotos reales de cada carro (Wikimedia Commons) proyectadas sobre una superficie curva,
+   para arrastrar y acercar como en Street View. Modo 3D: carrocería genérica (sin replicar el diseño de ningún
+   fabricante) a las medidas reales del modelo, para comparar tamaños, en un parqueo de Toronto de noche. */
 (function(){
 const T = window.THREE;
 const lin = h => new T.Color(h).convertSRGBToLinear();
@@ -144,170 +144,92 @@ function buildCar(model, paintHex, envTex){
   return outer;
 }
 
-/* ---------- cabina: interior genérico al tamaño real, para "meterse" ---------- */
-function screenTex(kind){
-  return canvasTex(512,256,(g,w,h)=>{
-    const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#06101c');bg.addColorStop(1,'#0b1828');g.fillStyle=bg;g.fillRect(0,0,w,h);
-    if(kind==='cluster'){
-      g.strokeStyle='rgba(95,208,214,.35)';g.lineWidth=10;g.beginPath();g.arc(150,140,92,Math.PI*0.8,Math.PI*2.2);g.stroke();
-      g.strokeStyle='#5FD0D6';g.beginPath();g.arc(150,140,92,Math.PI*0.8,Math.PI*0.95);g.stroke();
-      g.fillStyle='#EDF2F8';g.font='700 64px sans-serif';g.textAlign='center';g.fillText('0',150,152);g.font='22px sans-serif';g.fillStyle='#93A4BC';g.fillText('km/h',150,184);
-      g.textAlign='left';g.fillStyle='#F5A623';g.font='700 46px sans-serif';g.fillText('D',300,110);
-      g.fillStyle='#EDF2F8';g.font='28px sans-serif';g.fillText('−6 °C',300,160);g.fillStyle='#93A4BC';g.font='22px sans-serif';g.fillText('Tanque lleno · 600 km',300,200);
-    } else {
-      g.strokeStyle='rgba(147,164,188,.25)';g.lineWidth=2;for(let i=0;i<12;i++){g.beginPath();g.moveTo(rnd(0,w),0);g.lineTo(rnd(0,w),h);g.stroke();}
-      g.strokeStyle='#5FD0D6';g.lineWidth=6;g.beginPath();g.moveTo(60,200);g.bezierCurveTo(180,180,250,90,440,60);g.stroke();
-      g.fillStyle='#F5A623';g.beginPath();g.arc(60,200,10,0,7);g.fill();g.fillStyle='#EDF2F8';g.beginPath();g.arc(440,60,10,0,7);g.fill();
-      g.fillStyle='rgba(10,15,24,.8)';g.fillRect(16,16,300,74);g.fillStyle='#EDF2F8';g.font='700 30px sans-serif';g.fillText('Niagara Falls',30,50);g.fillStyle='#93A4BC';g.font='22px sans-serif';g.fillText('QEW · 1 h 30 · sin peajes',30,80);
-    }
-  });
-}
-
-function buildCabin(model, paintHex){
-  const [L,W,H]=model.dims, body=model.body, g=new T.Group();
-  const floorY = H*0.25, beltY = H*(body==='sedan'?0.66:0.65), roofY = H-0.07;
-  const hood = PROFILES[body].hood, xw = L/2 - hood;               // base del parabrisas
-  const fx = xw - 1.05, rx = fx - 0.92, tx = rx - 0.85;            // filas de asientos
-  const backX = model.seats>5 ? tx-0.55 : (body==='sedan' ? rx-0.55 : rx-0.75);
-  const roofFront = xw - (body==='sedan'?0.78:0.62), roofBack = body==='sedan' ? rx-0.15 : backX+0.08;
-  const iw = W-0.16;
-  const M = (c,o={})=>new T.MeshStandardMaterial(Object.assign({color:lin(c),roughness:0.85},o));
-  const dash=M('#1d1f24'), soft=M('#34373e'), fabric=M('#454a53',{roughness:0.92}), liner=M('#b9b6ae',{roughness:1}), metal=M('#8c9097',{metalness:.7,roughness:.35}), paint=new T.MeshPhysicalMaterial({color:lin(paintHex),metalness:.5,roughness:.3,clearcoat:1});
-  const glassM=new T.MeshPhysicalMaterial({color:lin('#a9c4dd'),transparent:true,opacity:0.08,roughness:0,metalness:0,depthWrite:false,side:T.DoubleSide});
-  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
-  // piso, techo, puertas
-  add(new T.BoxGeometry(roofFront-backX+0.6,0.05,iw),M('#17181b',{roughness:1}),(roofFront+backX)/2,floorY,0);
-  add(new T.BoxGeometry(roofFront-roofBack,0.04,iw),liner,(roofFront+roofBack)/2,roofY,0);
-  for(const z of [-1,1]){
-    add(new T.BoxGeometry(xw-backX,beltY-floorY,0.06),soft,(xw+backX)/2,(beltY+floorY)/2,z*(iw/2));
-    add(new T.BoxGeometry(xw-backX,0.04,0.12),M('#3a3d44'),(xw+backX)/2,beltY,z*(iw/2-0.04));
-    add(new T.BoxGeometry(0.9,0.05,0.1),M('#3a3d44'),fx-0.05,floorY+0.55,z*(iw/2-0.07));
-    add(new T.PlaneGeometry(xw-roofBack,roofY-beltY),glassM,(xw+roofBack)/2,(roofY+beltY)/2,z*(iw/2+0.01));
-    // pilares
-    const ax=(xw+roofFront)/2, alen=Math.hypot(xw-roofFront,roofY-beltY), aang=Math.atan2(roofY-beltY,roofFront-xw);
-    add(new T.BoxGeometry(alen,0.07,0.07),dash,ax,(roofY+beltY)/2,z*(iw/2-0.02),0,0,aang);
-    add(new T.BoxGeometry(0.12,roofY-beltY,0.07),soft,fx-0.45,(roofY+beltY)/2,z*(iw/2-0.02));
-    add(new T.BoxGeometry(0.16,roofY-beltY,0.07),soft,roofBack+0.05,(roofY+beltY)/2,z*(iw/2-0.02));
-  }
-  // tablero, consola, pantallas
-  add(new T.BoxGeometry(0.62,0.32,iw),dash,xw-0.2,beltY-0.1,0);
-  add(new T.BoxGeometry(0.5,0.06,iw-0.04),soft,xw-0.38,beltY+0.05,0);
-  const cl=add(new T.PlaneGeometry(0.34,0.17),new T.MeshBasicMaterial({map:screenTex('cluster')}),xw-0.46,beltY+0.17,-0.37,0,-Math.PI/2,0);cl.rotation.order='YXZ';cl.rotation.x=-0.12;
-  add(new T.BoxGeometry(0.05,0.2,0.4),dash,xw-0.43,beltY+0.16,-0.37);
-  const cs=add(new T.PlaneGeometry(0.3,0.17),new T.MeshBasicMaterial({map:screenTex('map')}),xw-0.46,beltY+0.18,0.04,0,-Math.PI/2,0);cs.rotation.order='YXZ';cs.rotation.x=-0.12;
-  add(new T.BoxGeometry(0.04,0.2,0.34),dash,xw-0.43,beltY+0.18,0.04);
-  add(new T.BoxGeometry(0.9,0.22,0.24),dash,fx+0.05,floorY+0.28,0);
-  add(new T.CylinderGeometry(0.025,0.03,0.12,10),metal,fx+0.25,floorY+0.45,0.02);
-  for(const z of [-0.62,-0.12,0.16,0.62]) add(new T.BoxGeometry(0.02,0.04,0.14),M('#0e0f11'),xw-0.515,beltY-0.02,z);
-  add(new T.BoxGeometry(0.015,0.012,iw-0.2),M('#5FD0D6',{emissive:lin('#5FD0D6'),emissiveIntensity:.7}),xw-0.512,beltY-0.1,0);
-  // volante
-  const wheel=new T.Group();wheel.position.set(fx+0.48,beltY-0.08,-0.37);wheel.rotation.set(0,Math.PI/2,0);g.add(wheel);
-  const tor=new T.Mesh(new T.TorusGeometry(0.18,0.024,12,40),M('#151617',{roughness:.6}));wheel.add(tor);
-  const hubw=new T.Mesh(new T.CylinderGeometry(0.06,0.07,0.05,16),M('#202226'));hubw.rotation.x=Math.PI/2;wheel.add(hubw);
-  for(const a of [0,Math.PI*0.75,Math.PI*1.25]){const sp=new T.Mesh(new T.BoxGeometry(0.16,0.03,0.02),M('#202226'));sp.position.set(Math.cos(a)*0.09,Math.sin(a)*0.09,0);sp.rotation.z=a;wheel.add(sp);}
-  wheel.rotateX(-0.42);
-  add(new T.CylinderGeometry(0.035,0.05,0.42,10),dash,fx+0.72,beltY-0.16,-0.37,0,0,Math.PI/2-0.42);
-  // asientos
-  const seat=(x,z,w=0.5)=>{add(new T.BoxGeometry(0.52,0.13,w),fabric,x,floorY+0.32,z);const bk=add(new T.BoxGeometry(0.11,0.62,w),fabric,x-0.29,floorY+0.66,z,0,0,0.16);
-    add(new T.BoxGeometry(0.09,0.17,w*0.55),fabric,x-0.36,floorY+1.05,z,0,0,0.12);return bk;};
-  seat(fx,-0.37); seat(fx,0.37);
-  if(model.seats>5){ seat(rx,-0.4,0.6); seat(rx,0.42,0.52); } else seat(rx,0,iw-0.2);
-  if(model.seats>5) seat(tx,0,iw-0.35);
-  // parabrisas y vidrio trasero
-  const wlen=Math.hypot(xw-roofFront,roofY-beltY);
-  add(new T.PlaneGeometry(wlen,iw),glassM,(xw+roofFront)/2,(beltY+roofY)/2,0).rotation.set(Math.PI/2,0,Math.atan2(roofY-beltY,roofFront-xw),'ZYX');
-  add(new T.BoxGeometry(0.03,0.06,0.22),dash,roofFront-0.05,roofY-0.08,0);
-  // capó visible por el parabrisas
-  const hd=add(new T.BoxGeometry(hood,0.06,W-0.1),paint,xw+hood/2,beltY-0.06,0,0,0,-0.07);
-  // luz cálida de cabina
-  const cab=new T.PointLight(lin('#ffd8a8'),0.55,4,2);cab.position.set(fx-0.4,roofY-0.15,0);g.add(cab);
-  g.userData={eye:{driver:[fx-0.08,floorY+0.86,-0.37],passenger:[fx-0.08,floorY+0.86,0.37],back:[rx-0.1,floorY+0.92,0.0],third:model.seats>5?[tx-0.02,floorY+0.98,0.02]:null}};
-  return g;
-}
-
 /* ---------- controlador ---------- */
-function Showroom(el, opts={}){
+function Showroom(el){
   if(!T) throw new Error('three.js no cargó');
-  const renderer=makeRenderer(el), scene=new T.Scene(), cam=new T.PerspectiveCamera(36,1,0.05,900);
+  const renderer=makeRenderer(el), scene=new T.Scene(), cam=new T.PerspectiveCamera(30,1,0.05,900);
   const world=buildWorld(scene);
   let envTex=null;
   try{ // reflejos solo para pintura y vidrio: cielo azul de noche, nieve gris abajo y dos faroles cálidos
     const es=new T.Scene();
     es.add(new T.Mesh(new T.SphereGeometry(50,24,12),new T.MeshBasicMaterial({color:lin('#18243a'),side:T.BackSide})));
-    const lo=new T.Mesh(new T.SphereGeometry(49,24,12,0,Math.PI*2,Math.PI*0.55,Math.PI*0.45),new T.MeshBasicMaterial({color:lin('#6d7888'),side:T.BackSide}));es.add(lo);
+    es.add(new T.Mesh(new T.SphereGeometry(49,24,12,0,Math.PI*2,Math.PI*0.55,Math.PI*0.45),new T.MeshBasicMaterial({color:lin('#6d7888'),side:T.BackSide})));
     const band=new T.Mesh(new T.CylinderGeometry(48,48,6,32,1,true),new T.MeshBasicMaterial({color:lin('#3a4458'),side:T.BackSide}));band.position.y=1;es.add(band);
     [[18,14,-12],[-16,12,14]].forEach(([x,y,z])=>{const l=new T.Mesh(new T.BoxGeometry(6,1.2,3),new T.MeshBasicMaterial({color:lin('#ffd9a0')}));l.position.set(x,y,z);l.lookAt(0,0,0);es.add(l);});
     const pm=new T.PMREMGenerator(renderer); envTex=pm.fromScene(es,0.02).texture; pm.dispose();
   }catch(e){}
-  let car=null, cabin=null, model=null, paint=null, mode='ext', seat='driver';
-  const st={yaw:-0.75, pitch:0.24, dist:10.8, lookYaw:0, lookPitch:-0.06, auto:true};
-  const cur={pos:new T.Vector3(8,3,8), tgt:new T.Vector3(0,0.7,0)};
+  let car=null, mode='photo';
+  const st={yaw:-0.75, pitch:0.24, dist:10.8, auto:true};
+  const cur={pos:new T.Vector3(8,3,8), tgt:new T.Vector3(0,0.62,0)};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function setCar(m, color){
-    model=m; paint=color||m.paint;
-    if(car){scene.remove(car);dispose(car);} if(cabin){scene.remove(cabin);dispose(cabin);}
-    car=buildCar(m,paint,envTex); scene.add(car);
-    cabin=buildCabin(m,paint); cabin.visible=false; scene.add(cabin);
-    applyMode();
+  /* visor de fotos tipo Street View: la foto va sobre un cilindro visto desde adentro */
+  const pScene=new T.Scene(); pScene.background=lin('#0b1220');
+  const pCam=new T.PerspectiveCamera(60,1,0.1,100);
+  const loader=new T.TextureLoader(); let loadId=0, pMesh=null, pInfo=null; const pv={yaw:0,pitch:0,fov:60};
+  function fitFov(){ if(!pInfo) return 60; const a=pCam.aspect;
+    const fromW=2*Math.atan(Math.tan(pInfo.theta*0.98/2)/a), fromH=2*Math.atan(pInfo.h/2/pInfo.r)*0.98;
+    return Math.min(fromW,fromH)*180/Math.PI; }
+  function setPhoto(url,done){
+    const id=++loadId;
+    loader.load(url,tex=>{
+      if(id!==loadId){ tex.dispose(); return; }
+      tex.encoding=T.sRGBEncoding; tex.anisotropy=renderer.capabilities.getMaxAnisotropy(); tex.wrapS=T.RepeatWrapping; tex.repeat.x=-1; tex.offset.x=1;
+      const a=tex.image.width/tex.image.height, theta=Math.min(1.75,1.05+0.3*a), r=10, h=r*theta/a;
+      const m=new T.Mesh(new T.CylinderGeometry(r,r,h,96,1,true,Math.PI-theta/2,theta),new T.MeshBasicMaterial({map:tex,side:T.BackSide,toneMapped:false,transparent:true,opacity:0,depthWrite:false}));
+      m.userData.to=1; if(pMesh) pMesh.userData.to=0;
+      pScene.add(m); pMesh=m; pInfo={theta,h,r}; pv.yaw=0; pv.pitch=0; pv.fov=fitFov()*0.93;
+      done&&done(true);
+    },undefined,()=>{ if(id===loadId) done&&done(false); });
   }
-  function setPaint(color){ paint=color; if(car) car.userData.paint.color.copy(lin(color)); if(cabin) cabin.traverse(o=>{ if(o.material&&o.material.clearcoat===1&&o.material.isMeshPhysicalMaterial&&!o.material.transparent) o.material.color.copy(lin(color)); }); }
-  function dispose(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
-  function applyMode(){
-    if(!car) return;
-    const inside = mode==='int';
-    car.traverse(o=>{ if(o.userData && o.userData.shell) o.visible=!inside; });
-    cabin.visible = inside;
-    el.classList.toggle('inside', inside);
-  }
-  function setMode(m){ mode=m; if(m==='int'){ st.lookYaw=0; st.lookPitch=-0.06; seat=seat||'driver'; } applyMode(); }
-  function setSeat(s){ if(cabin && cabin.userData.eye[s]){ seat=s; st.lookYaw = s==='back'||s==='third' ? 0 : 0; } }
+  function photoLimits(){ const vf=pv.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*pCam.aspect);
+    return {vf,hf,yawLim:Math.max(0,pInfo.theta/2-hf/2),pitchLim:Math.max(0,Math.atan(pInfo.h/2/pInfo.r)-vf/2)}; }
 
-  // entrada: arrastrar, rueda/pellizco, giroscopio
-  let drag=null, pinch=0, gyro=null; const cv=renderer.domElement;
-  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:st.yaw,pitch:st.pitch,ly:st.lookYaw,lp:st.lookPitch};st.auto=false;cv.setPointerCapture(e.pointerId);});
+  function setCar(m,color){ if(car){scene.remove(car);car.traverse(x=>{if(x.geometry)x.geometry.dispose();});} car=buildCar(m,color||m.paint,envTex); scene.add(car); }
+  function setPaint(color){ if(car) car.userData.paint.color.copy(lin(color)); }
+  function setMode(m){ mode=m; el.classList.toggle('is3d',m==='3d'); size(); }
+
+  // entrada: arrastrar, rueda, pellizco, doble toque
+  let drag=null, pinch=0; const cv=renderer.domElement;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:st.yaw,pitch:st.pitch,py:pv.yaw,pp:pv.pitch};st.auto=false;cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',e=>{ if(!drag) return; const dx=(e.clientX-drag.x)/cv.clientWidth, dy=(e.clientY-drag.y)/cv.clientHeight;
-    if(mode==='ext'){ st.yaw=drag.yaw-dx*4.2; st.pitch=Math.min(1.1,Math.max(0.03,drag.pitch+dy*2.2)); }
-    else { st.lookYaw=drag.ly-dx*3.2; st.lookPitch=Math.min(1.0,Math.max(-0.9,drag.lp+dy*2.2)); } });
+    if(mode==='3d'){ st.yaw=drag.yaw-dx*4.2; st.pitch=Math.min(1.1,Math.max(0.03,drag.pitch+dy*2.2)); }
+    else if(pInfo){ const L=photoLimits(); pv.yaw=drag.py-dx*L.hf; pv.pitch=drag.pp+dy*L.vf; } });
   const end=()=>{drag=null;}; cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
-  cv.addEventListener('wheel',e=>{ if(mode!=='ext') return; e.preventDefault(); st.dist=Math.min(18,Math.max(6,st.dist*(1+e.deltaY*0.001))); st.auto=false; },{passive:false});
-  cv.addEventListener('touchmove',e=>{ if(e.touches.length===2&&mode==='ext'){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(pinch) st.dist=Math.min(18,Math.max(6,st.dist*pinch/d)); pinch=d; e.preventDefault(); } },{passive:false});
+  const zoom=f=>{ if(mode==='3d') st.dist=Math.min(18,Math.max(6,st.dist*f)); else pv.fov=Math.min(fitFov(),Math.max(18,pv.fov*f)); };
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); zoom(1+e.deltaY*0.001); st.auto=false; },{passive:false});
+  cv.addEventListener('dblclick',()=>{ if(mode!=='3d') pv.fov = pv.fov>fitFov()*0.7 ? pv.fov*0.55 : fitFov()*0.93; });
+  cv.addEventListener('touchmove',e=>{ if(e.touches.length===2){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(pinch) zoom(pinch/d); pinch=d; e.preventDefault(); } },{passive:false});
   cv.addEventListener('touchend',()=>{pinch=0;});
-  async function toggleGyro(on){
-    if(!on){ if(gyro) removeEventListener('deviceorientation',gyro.fn); gyro=null; return false; }
-    try{ if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission==='function'){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted') return false; } }catch(e){ return false; }
-    gyro={base:null}; gyro.fn=e=>{ if(e.alpha==null) return; if(!gyro.base) gyro.base={a:e.alpha,b:e.beta,y:st.lookYaw,p:st.lookPitch}; st.lookYaw=gyro.base.y+(e.alpha-gyro.base.a)*Math.PI/180; st.lookPitch=Math.min(1,Math.max(-.9,gyro.base.p-(e.beta-gyro.base.b)*Math.PI/180)); };
-    addEventListener('deviceorientation',gyro.fn); return true;
-  }
 
-  function size(){ const w=el.clientWidth,h=el.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.fov = mode==='int' ? 72 : (cam.aspect<1?44:34); cam.updateProjectionMatrix(); }
+  function size(){ const w=el.clientWidth,h=el.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false);
+    cam.aspect=pCam.aspect=w/h; cam.fov=cam.aspect<1?42:30; cam.updateProjectionMatrix();
+    if(pInfo) pv.fov=Math.min(pv.fov,fitFov()); pCam.updateProjectionMatrix(); }
   const ro=new ResizeObserver(size); ro.observe(el); size();
 
-  const clock=new T.Clock(); let fovNow=34;
+  const clock=new T.Clock();
   function frame(){
     const dt=Math.min(clock.getDelta(),0.05);
-    if(!reduce) world.step(dt);
-    let pos, tgt;
-    if(mode==='ext' || !cabin){
+    if(mode==='3d'){
+      if(!reduce) world.step(dt);
       if(st.auto && !reduce) st.yaw+=dt*0.12;
       const d=st.dist*(cam.aspect<1?1.25:1);
-      pos=new T.Vector3(Math.cos(st.yaw)*Math.cos(st.pitch)*d, 0.55+Math.sin(st.pitch)*d, Math.sin(st.yaw)*Math.cos(st.pitch)*d);
-      tgt=new T.Vector3(0,0.62,0);
+      const pos=new T.Vector3(Math.cos(st.yaw)*Math.cos(st.pitch)*d, 0.55+Math.sin(st.pitch)*d, Math.sin(st.yaw)*Math.cos(st.pitch)*d);
+      const k=1-Math.pow(0.02,dt); cur.pos.lerp(pos,k); cur.tgt.lerp(new T.Vector3(0,0.62,0),k);
+      cam.position.copy(cur.pos); cam.lookAt(cur.tgt); world.snow.position.set(cam.position.x,0,cam.position.z);
+      renderer.render(scene,cam);
     } else {
-      const e=cabin.userData.eye[seat]||cabin.userData.eye.driver; pos=new T.Vector3(e[0],e[1],e[2]);
-      const yaw=st.lookYaw, pt=st.lookPitch;
-      tgt=pos.clone().add(new T.Vector3(Math.cos(pt)*Math.cos(yaw), Math.sin(pt), Math.cos(pt)*Math.sin(yaw)));
+      for(const m of [...pScene.children]){ const o=m.material.opacity, t=m.userData.to; m.material.opacity=o+(t-o)*Math.min(1,dt*(reduce?60:7));
+        if(t===0&&m.material.opacity<0.02){ pScene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); } }
+      if(pInfo){ const L=photoLimits(); pv.yaw=Math.max(-L.yawLim,Math.min(L.yawLim,pv.yaw)); pv.pitch=Math.max(-L.pitchLim,Math.min(L.pitchLim,pv.pitch)); }
+      if(Math.abs(pCam.fov-pv.fov)>0.01){ pCam.fov+= (pv.fov-pCam.fov)*Math.min(1,dt*10); pCam.updateProjectionMatrix(); }
+      pCam.lookAt(Math.sin(pv.yaw)*Math.cos(pv.pitch), Math.sin(pv.pitch), -Math.cos(pv.yaw)*Math.cos(pv.pitch));
+      renderer.render(pScene,pCam);
     }
-    const k = mode==='int' ? 1-Math.pow(0.0005,dt) : 1-Math.pow(0.02,dt);
-    cur.pos.lerp(pos,k); cur.tgt.lerp(tgt, mode==='int'?1:k);
-    cam.position.copy(cur.pos); cam.lookAt(cur.tgt);
-    const fovT = mode==='int' ? 72 : (cam.aspect<1?42:30); fovNow += (fovT-fovNow)*Math.min(1,dt*4); if(Math.abs(cam.fov-fovNow)>0.01){cam.fov=fovNow;cam.updateProjectionMatrix();}
-    world.snow.position.set(cam.position.x,0,cam.position.z);
-    renderer.render(scene,cam);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return {setCar,setPaint,setMode,setSeat,toggleGyro,get mode(){return mode;},hasThird(){return !!(cabin&&cabin.userData.eye.third);}};
+  return {setCar,setPaint,setMode,setPhoto,get mode(){return mode;}};
 }
 window.AutoShowroom = Showroom;
 })();

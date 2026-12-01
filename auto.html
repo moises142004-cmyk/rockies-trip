@@ -64,13 +64,26 @@ body.locked #gate{display:flex}
 .seg2{display:flex;background:rgba(10,15,24,.72);border:1px solid var(--hair);border-radius:999px;padding:3px;backdrop-filter:blur(12px)}
 .chip2{appearance:none;border:0;background:transparent;color:var(--mist);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
 .chip2[aria-pressed=true]{background:var(--frost);color:var(--abyss);font-weight:700}
-.seats{display:none}
-.stage.inside .seats{display:flex}
+.swatches{display:none}
+.stage.is3d .swatches{display:flex}
+.stage:not(.is3d) .swatches{display:none!important}
 .swatches{display:flex;gap:7px;align-items:center;background:rgba(10,15,24,.72);border:1px solid var(--hair);border-radius:999px;padding:6px 10px;backdrop-filter:blur(12px)}
 .sw{appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
 .sw[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
 .hint{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mist);background:rgba(10,15,24,.6);padding:7px 10px;border-radius:999px}
+.dimtag{display:none}
+.stage.is3d .dimtag{display:block}
 .dimtag{position:absolute;z-index:2;left:14px;bottom:56px;font-family:var(--mono);font-size:10.5px;color:var(--frost);background:rgba(10,15,24,.6);border:1px solid var(--hair);padding:6px 10px;border-radius:10px}
+.nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,15,24,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center}
+.nav:hover{background:rgba(10,15,24,.8)}
+.nav.prev{left:12px}.nav.next{right:12px}
+.stage.is3d .nav,.stage.is3d .cap{display:none}
+.nav[hidden]{display:none}
+.cap{position:absolute;z-index:2;left:14px;bottom:56px;max-width:calc(100% - 28px);font-size:12.5px;color:var(--frost);background:rgba(10,15,24,.66);border:1px solid var(--hair);padding:7px 11px;border-radius:12px;backdrop-filter:blur(10px)}
+.cap a{color:var(--mist);font-family:var(--mono);font-size:10px;text-decoration:none;margin-left:6px}
+.cap b{font-family:var(--mono);font-weight:400;color:var(--amber);font-size:10.5px;margin-right:6px}
+.loading{position:absolute;z-index:2;inset:0;display:none;place-items:center;color:var(--mist);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.stage.busy .loading{display:grid}
 .nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mist);padding:30px;font-size:14px}
 
 .slip{padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
@@ -147,7 +160,10 @@ body.locked #gate{display:flex}
   .facts b{font-size:16px;white-space:normal}
   .facts span{font-size:8.5px}
   .stage{min-height:62vh}
-  .dimtag{display:none}
+  .dimtag{display:none!important}
+  .nav{width:40px;height:40px;font-size:20px}
+  .hint{display:none}
+  .cap{bottom:60px;font-size:11.5px}
   .chip2{padding:7px 10px;font-size:9.5px;min-height:32px}
   .sw{width:20px;height:20px}
   .ov.tl{gap:5px}
@@ -205,20 +221,17 @@ body.locked #gate{display:flex}
   <div class="viewer">
     <div class="stage" id="stage">
       <div class="ov tl">
-        <div class="seg2" role="group" aria-label="Vista">
-          <button class="chip2" data-mode="ext" aria-pressed="true">Afuera</button>
-          <button class="chip2" data-mode="int" aria-pressed="false">Adentro</button>
-        </div>
-        <div class="seg2 seats" id="seats" role="group" aria-label="Asiento"></div>
+        <div class="seg2" id="views" role="group" aria-label="Vista"></div>
         <div class="swatches" id="swatches" role="group" aria-label="Color"></div>
       </div>
       <div class="dimtag" id="dimtag"></div>
+      <button class="nav prev" id="pPrev" type="button" aria-label="Foto anterior">‹</button>
+      <button class="nav next" id="pNext" type="button" aria-label="Foto siguiente">›</button>
+      <div class="cap" id="pCap" aria-live="polite"></div>
+      <div class="loading">Cargando foto…</div>
       <div class="ov br">
-        <span class="hint" id="hint">Arrastrá para girar · rueda para acercar</span>
-        <span style="display:flex;gap:6px">
-          <button class="btn" id="gyroBtn" type="button" hidden>Mover el teléfono</button>
-          <button class="btn" id="fsBtn" type="button">Pantalla completa</button>
-        </span>
+        <span class="hint" id="hint">Arrastrá para mirar · rueda o pellizco para acercar</span>
+        <button class="btn" id="fsBtn" type="button">Pantalla completa</button>
       </div>
     </div>
 
@@ -263,7 +276,7 @@ body.locked #gate{display:flex}
   <div class="left" id="left"></div>
 
   <p class="credits">
-    Los modelos 3D muestran el tipo de carrocería con las medidas reales de cada carro; no son réplicas del diseño de ningún fabricante, y los colores son de muestra.
+    Las fotos son de carros del mismo modelo, no del carro exacto que te van a dar. La vista 3D solo compara tamaños: es una carrocería genérica con las medidas reales, no una réplica del diseño, y los colores son de muestra.
     Fotos de Wikimedia Commons (cada foto enlaza a su página con autor y licencia, CC BY-SA u otra libre). Precios de DiscoverCars; el proveedor es Finalrentals (Regional Car Rentals en Pearson).
     No está claro si el total incluye el 13% de impuesto de Ontario: preguntalo al +1 647-298-3251.
   </p>
@@ -346,7 +359,8 @@ function selectCar(i){
   $('sBook').href=car.url;
   $('dimtag').textContent=`${M.dims[0].toFixed(2)} × ${M.dims[1].toFixed(2)} × ${M.dims[2].toFixed(2)} m`;
   renderGallery(M); renderPaints(M);
-  if(show){ show.setCar(M, paint&&paint.m===car.m?paint.c:M.paint); renderSeats(M); }
+  renderViews(M); pIdx=0;
+  if(show){ show.setCar(M, paint&&paint.m===car.m?paint.c:M.paint); applyView(); }
 }
 function renderGallery(M){
   $('photoCnt').textContent=`${M.name} · ${M.photos.length} fotos`;
@@ -361,20 +375,31 @@ function renderPaints(M){
   $('swatches').innerHTML=cols.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c===curC}"></button>`).join('');
 }
 $('swatches').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;paint={m:car.m,c:b.dataset.c};document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(show)show.setPaint(b.dataset.c);});
-let seat='driver';
-function renderSeats(M){
-  const s=[['driver','Manejando'],['passenger','Copiloto'],['back','Atrás']]; if(M.seats>5) s.push(['third','3ª fila']);
-  if(!s.find(x=>x[0]===seat)) seat='driver';
-  $('seats').innerHTML=s.map(([k,l])=>`<button class="chip2" data-seat="${k}" aria-pressed="${k===seat}">${l}</button>`).join('');
-  if(show) show.setSeat(seat);
+/* vistas: fotos reales (afuera / adentro / cajuela) o 3D de tamaño */
+const kindOf=id=>/-trunk/.test(id)?'trunk':/-int/.test(id)?'int':'ext';
+const VIEWS=[['ext','Afuera'],['int','Adentro'],['trunk','Cajuela'],['3d','3D · tamaño']];
+let view='ext', pIdx=0;
+function photosOf(M,k){return M.photos.filter(p=>kindOf(p[0])===k);}
+function renderViews(M){
+  const vs=VIEWS.filter(([k])=>k==='3d'||photosOf(M,k).length);
+  if(!vs.find(v=>v[0]===view)) view='ext';
+  $('views').innerHTML=vs.map(([k,l])=>`<button class="chip2" data-view="${k}" aria-pressed="${k===view}">${l}</button>`).join('');
 }
-$('seats').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b)return;seat=b.dataset.seat;document.querySelectorAll('[data-seat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(show)show.setSeat(seat);});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(!show)return;const m=b.dataset.mode;show.setMode(m);if(m==='int')show.setSeat(seat);
-  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  $('hint').textContent=m==='int'?'Arrastrá para mirar alrededor':'Arrastrá para girar · rueda para acercar';
-  $('gyroBtn').hidden=!(m==='int'&&'DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);}));
-let gyroOn=false;
-$('gyroBtn').addEventListener('click',async()=>{if(!show)return;gyroOn=await show.toggleGyro(!gyroOn);$('gyroBtn').textContent=gyroOn?'Usar el dedo':'Mover el teléfono';});
+$('views').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;pIdx=0;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyView();});
+function applyView(){
+  const M=MODELS[car.m];
+  if(!show) return;
+  if(view==='3d'){ show.setMode('3d'); $('hint').textContent='Arrastrá para girar · rueda para acercar'; return; }
+  show.setMode('photo'); $('hint').textContent='Arrastrá para mirar · rueda o pellizco para acercar · doble toque para zoom';
+  const list=photosOf(M,view); if(!list.length) return;
+  pIdx=(pIdx+list.length)%list.length; const [id,cap,by,file]=list[pIdx];
+  $('pPrev').hidden=$('pNext').hidden=list.length<2;
+  $('pCap').innerHTML=`${list.length>1?`<b>${pIdx+1}/${list.length}</b>`:''}${esc(M.name)} · ${esc(cap)}<a href="${esc(fileUrl(file))}" target="_blank" rel="noopener">Foto: ${by?esc(by)+' · ':''}Commons ↗</a>`;
+  $('stage').classList.add('busy'); show.setPhoto(img(id),()=>$('stage').classList.remove('busy'));
+}
+$('pPrev').addEventListener('click',()=>{pIdx--;applyView();});
+$('pNext').addEventListener('click',()=>{pIdx++;applyView();});
+addEventListener('keydown',e=>{if(view==='3d'||$('lb').classList.contains('on'))return;if(e.key==='ArrowLeft'){pIdx--;applyView();}if(e.key==='ArrowRight'){pIdx++;applyView();}});
 $('fsBtn').addEventListener('click',()=>{const s=$('stage');try{if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen();else if(s.webkitRequestFullscreen)s.webkitRequestFullscreen();}catch(e){}});
 document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'Salir':'Pantalla completa';});
 
