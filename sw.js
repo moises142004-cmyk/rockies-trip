@@ -12,15 +12,15 @@
    street-level tiles of every stop into their own uncapped cache (OFFLINE), which the tile
    handler checks first.
    Supabase / weather / FX APIs and everything else are never touched. */
-const CACHE = 'rockies-v26';
+const CACHE = 'rockies-v27';
 const TILES = 'rockies-tiles-1';
 const IMGS = 'rockies-img-1';
 const OFFLINE = 'rockies-offline-1';
 const TILE_MAX = 1500;
 const isTileHost = h => h.endsWith('arcgisonline.com');
 const SHELL = [
-  'toronto.html', 'ahorro.html', 'inventario.html', 'costos.html', 'viaje.html',
-  'style.css', 'planner.css', 'planner.js', 'toronto-routes.js', 'toronto-photos.js', 'toronto-data.js', 'cloud.js', 'manifest.json',
+  'toronto.html', 'ahorro.html', 'inventario.html', 'costos.html', 'viaje.html', 'auto.html',
+  'style.css', 'planner.css', 'planner.js', 'auto-data.js', 'auto-3d.js', 'toronto-routes.js', 'toronto-photos.js', 'toronto-data.js', 'cloud.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'

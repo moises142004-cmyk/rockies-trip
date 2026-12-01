@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Auto · Jime & Moi — Toronto + Niagara</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0F18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jime & Moi">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+/* Auto: la cotización del carro como un showroom de noche en un parqueo de Pearson. */
+.wrap{max-width:1240px}
+body.locked .page{filter:blur(18px);pointer-events:none;user-select:none}
+body.locked{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:4000;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(90% 70% at 50% 0%,rgba(95,208,214,.12),transparent 60%),rgba(6,10,18,.82)}
+body.locked #gate{display:flex}
+.gatecard{width:min(380px,100%);background:var(--panel-solid);border:1px solid var(--hair);border-radius:20px;padding:26px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gatecard .mark{font-family:var(--disp);font-weight:700;font-size:22px}
+.gatecard .mark em{color:var(--amber);font-style:normal}
+.gatecard p{color:var(--mist);font-size:13.5px;margin:8px 0 18px;line-height:1.5}
+.gatecard form{display:flex;gap:8px}
+.gatecard input{font-size:16px;flex:1}
+.gatecard button{min-height:44px}
+.gatecard .err{color:var(--bad);font-family:var(--mono);font-size:11px;margin-top:10px;min-height:14px}
+
+.phead h1{font-size:clamp(28px,4.4vw,46px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 2px 0}
+.facts div{min-width:0}
+.facts b{display:block;font-family:var(--disp);font-size:22px;font-weight:600;white-space:nowrap}
+.facts b.a{color:var(--amber)} .facts b.g{color:var(--glacier)}
+.facts span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist-dim)}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 2px 14px}
+.plan{appearance:none;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:13px 15px;color:var(--frost);backdrop-filter:blur(16px);transition:.16s;min-height:44px}
+.plan:hover{border-color:rgba(255,255,255,.22)}
+.plan .t{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:16px}
+.plan .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--hair);color:var(--mist)}
+.plan .w{font-family:var(--mono);font-size:10.5px;color:var(--mist);margin-top:5px}
+.plan .p{font-size:13px;color:var(--mist);margin-top:6px}
+.plan .p b{color:var(--frost);font-weight:600}
+.plan[aria-pressed=true]{background:linear-gradient(160deg,rgba(245,166,35,.16),rgba(15,23,37,.78) 65%);border-color:rgba(245,166,35,.55)}
+.plan[aria-pressed=true] .tag{border-color:var(--amber);color:var(--amber)}
+.plan:focus-visible,.chip2:focus-visible,.carcard:focus-visible,.btn:focus-visible{outline:2px solid var(--glacier);outline-offset:2px}
+
+.viewer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--hair);background:#0b1220;min-height:clamp(360px,48vw,600px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage.inside canvas{touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.stage:fullscreen{border-radius:0;border:0}
+.ov{position:absolute;z-index:2;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ov.tl{left:12px;top:12px;right:12px}
+.ov.br{right:12px;bottom:12px;left:12px;justify-content:space-between;pointer-events:none}
+.ov.br>*{pointer-events:auto}
+.seg2{display:flex;background:rgba(10,15,24,.72);border:1px solid var(--hair);border-radius:999px;padding:3px;backdrop-filter:blur(12px)}
+.chip2{appearance:none;border:0;background:transparent;color:var(--mist);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+.chip2[aria-pressed=true]{background:var(--frost);color:var(--abyss);font-weight:700}
+.seats{display:none}
+.stage.inside .seats{display:flex}
+.swatches{display:flex;gap:7px;align-items:center;background:rgba(10,15,24,.72);border:1px solid var(--hair);border-radius:999px;padding:6px 10px;backdrop-filter:blur(12px)}
+.sw{appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,166,35,.35)}
+.hint{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mist);background:rgba(10,15,24,.6);padding:7px 10px;border-radius:999px}
+.dimtag{position:absolute;z-index:2;left:14px;bottom:56px;font-family:var(--mono);font-size:10.5px;color:var(--frost);background:rgba(10,15,24,.6);border:1px solid var(--hair);padding:6px 10px;border-radius:10px}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mist);padding:30px;font-size:14px}
+
+.slip{padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.slip .rk{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--glacier)}
+.slip h2{font-family:var(--disp);font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.02}
+.slip .cls{color:var(--mist);font-size:13px;margin-top:-6px}
+.rows{display:grid;gap:7px;border-top:1px solid var(--hair);padding-top:12px}
+.r{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.r small{display:block;color:var(--mist-dim);font-size:11.5px;margin-top:1px}
+.r b{font-family:var(--mono);font-weight:400;white-space:nowrap}
+.big{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-top:10px;gap:10px}
+.big span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.big b{font-family:var(--disp);font-size:clamp(34px,4vw,44px);font-weight:700;color:var(--amber);letter-spacing:-.02em;white-space:nowrap}
+.meter{height:8px;border-radius:5px;background:var(--hair-2);position:relative;overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;left:0;border-radius:5px;background:linear-gradient(90deg,var(--good),var(--glacier))}
+.meter i.tight{background:linear-gradient(90deg,var(--warn),var(--amber))}
+.mnote{font-family:var(--mono);font-size:10.5px;color:var(--mist)}
+.mnote b{color:var(--frost)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:var(--amber);color:#241500;font-family:var(--disp);font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{filter:brightness(1.07)}
+.alt{display:flex;gap:8px;flex-wrap:wrap}
+.alt a{flex:1;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.carcard{appearance:none;text-align:left;cursor:pointer;scroll-snap-align:start;background:var(--panel);border:1px solid var(--hair);border-radius:16px;overflow:hidden;color:var(--frost);padding:0;display:flex;flex-direction:column;transition:.16s}
+.carcard:hover{border-color:rgba(255,255,255,.22)}
+.carcard[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 1px rgba(245,166,35,.4)}
+.carcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#101826}
+.carcard .in{padding:11px 13px 13px;display:grid;gap:4px}
+.carcard .nm{font-family:var(--disp);font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.carcard .nm em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);align-self:center;white-space:nowrap}
+.carcard .c{font-size:12.5px;color:var(--mist)}
+.carcard .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.carcard .pr b{font-family:var(--disp);font-size:20px;font-weight:600;white-space:nowrap}
+.carcard .pr span{font-family:var(--mono);font-size:9.5px;color:var(--mist-dim);text-transform:uppercase;letter-spacing:.08em}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ph{margin:0;background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.ph button{appearance:none;border:0;padding:0;display:block;width:100%;cursor:zoom-in;background:#101826}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph figcaption{padding:9px 12px 11px;font-size:12.5px;color:var(--frost);display:grid;gap:2px}
+.ph figcaption a{font-family:var(--mono);font-size:10px;color:var(--mist-dim);text-decoration:none}
+.ph figcaption a:hover{color:var(--glacier)}
+#lb{position:fixed;inset:0;z-index:3000;background:rgba(4,7,12,.94);display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:82vh;border-radius:12px}
+#lb .cap{color:var(--mist);font-size:13px;text-align:center}
+#lb .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--hair-2);text-align:left;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);font-weight:400}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.tbl tr.pick td:first-child{color:var(--amber)}
+.tbl a{color:var(--glacier);text-decoration:none}
+.tblwrap{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:6px 12px;overflow-x:auto}
+.steps{list-style:none;display:grid;gap:4px;background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:8px 18px}
+.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair-2)}
+.steps li:last-child{border-bottom:0}
+.steps .d{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--amber);text-transform:uppercase;padding-top:2px}
+.steps p{font-size:14px;line-height:1.55;color:var(--frost)}
+.steps p span{color:var(--mist)}
+.left{display:grid;gap:8px}
+.left div{display:flex;gap:12px;justify-content:space-between;padding:11px 14px;border:1px solid var(--hair-2);border-radius:12px;background:rgba(255,255,255,.02);font-size:13.5px}
+.left div b{font-weight:500}
+.left div span{color:var(--mist);text-align:right}
+.credits{font-family:var(--mono);font-size:10px;color:var(--mist-dim);line-height:1.7;margin-top:22px}
+.credits a{color:var(--mist)}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.plans{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.plan{scroll-snap-align:start}}
+@media(max-width:600px){
+  .phead p{font-size:13px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .facts b{font-size:16px;white-space:normal}
+  .facts span{font-size:8.5px}
+  .stage{min-height:62vh}
+  .dimtag{display:none}
+  .chip2{padding:7px 10px;font-size:9.5px;min-height:32px}
+  .sw{width:20px;height:20px}
+  .ov.tl{gap:5px}
+  .steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .left div{flex-direction:column}.left div span{text-align:left}
+  .tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--hair-2)}.tbl.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}
+  .tbl.stack td::before{content:attr(data-l);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist-dim)}
+  .tbl.stack td.n{text-align:right}
+  .dimtag{bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="gatecard">
+    <div class="mark" id="gateT">Jime <em>&amp;</em> Moi · Auto</div>
+    <p>Esta sección es privada. Escribí la contraseña para ver las cotizaciones del carro.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gatePw" type="password" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password">
+      <button class="btn amber" type="submit">Entrar</button>
+    </form>
+    <div class="err" id="gateErr" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="page">
+<header class="pagehdr">
+  <div class="brand"><a class="mark" href="toronto.html">Jime <em>&amp;</em> Moi</a><span class="dot"></span><span class="sub">Toronto + Niagara</span></div>
+  <nav class="sections">
+    <a href="toronto.html"><span class="ic">🍁</span>Toronto</a>
+    <a href="ahorro.html"><span class="ic">🐷</span>Ahorro</a>
+    <a href="inventario.html"><span class="ic">🎒</span>Inventario</a>
+    <a href="costos.html"><span class="ic">💰</span>Costos</a>
+    <a class="on" href="auto.html"><span class="ic">🚗</span>Auto</a>
+    <a href="viaje.html"><span class="ic">🎞️</span>Presentación</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Auto · Toronto Pearson (YYZ) · conductor de 22</div>
+    <h1>Más días por la misma plata: <em>6 días</em> desde $604.85</h1>
+    <p>Recogiendo y devolviendo en horario de oficina (jueves 24 a miércoles 30, 11:00) no hay cargo fuera de horario, y por eso alcanzan 6 días con menos de $650 incluido el depósito. Precios verificados el 1 dic, de menor a mayor.</p>
+    <div class="facts">
+      <div><b class="a">$604.85 – $644.40</b><span>6 días · con depósito</span></div>
+      <div><b>$245</b><span>Depósito (CAD 350) · se libera</span></div>
+      <div><b class="g">$0</b><span>Deducible si hay daño</span></div>
+    </div>
+  </div>
+
+  <div class="plans" id="plans" role="group" aria-label="Plan"></div>
+
+  <div class="viewer">
+    <div class="stage" id="stage">
+      <div class="ov tl">
+        <div class="seg2" role="group" aria-label="Vista">
+          <button class="chip2" data-mode="ext" aria-pressed="true">Afuera</button>
+          <button class="chip2" data-mode="int" aria-pressed="false">Adentro</button>
+        </div>
+        <div class="seg2 seats" id="seats" role="group" aria-label="Asiento"></div>
+        <div class="swatches" id="swatches" role="group" aria-label="Color"></div>
+      </div>
+      <div class="dimtag" id="dimtag"></div>
+      <div class="ov br">
+        <span class="hint" id="hint">Arrastrá para girar · rueda para acercar</span>
+        <span style="display:flex;gap:6px">
+          <button class="btn" id="gyroBtn" type="button" hidden>Mover el teléfono</button>
+          <button class="btn" id="fsBtn" type="button">Pantalla completa</button>
+        </span>
+      </div>
+    </div>
+
+    <aside class="card slip" aria-live="polite">
+      <div class="rk" id="sRank"></div>
+      <h2 id="sName"></h2>
+      <div class="cls" id="sCls"></div>
+      <div class="rows">
+        <div class="r"><span>Pagás al reservar</span><b id="sNow"></b></div>
+        <div class="r"><span>Pagás al recoger<small id="sPickNote"></small></span><b id="sPick"></b></div>
+        <div class="r"><span>Total del alquiler<small id="sDays"></small></span><b id="sTot"></b></div>
+        <div class="r"><span>Depósito en tu tarjeta de crédito<small>CAD 350 · te lo liberan al devolverlo</small></span><b>$245.00</b></div>
+      </div>
+      <div class="big"><span>Con depósito</span><b id="sAll"></b></div>
+      <div class="meter"><i id="sBar"></i></div>
+      <div class="mnote" id="sLeft"></div>
+      <a class="cta" id="sBook" href="#" target="_blank" rel="noopener">Reservar esta oferta ↗</a>
+      <div class="alt">
+        <a class="btn ghost" href="#fotos">Ver fotos</a>
+        <a class="btn ghost" href="https://www.discovercars.com/canada/toronto/yyz" target="_blank" rel="noopener">Buscar de nuevo ↗</a>
+      </div>
+      <div class="mnote" id="sCancel"></div>
+    </aside>
+  </div>
+
+  <div class="section-title">De menor a mayor <span class="cnt" id="railCnt"></span></div>
+  <div class="rail" id="rail" role="group" aria-label="Carros del plan"></div>
+
+  <div class="section-title" id="fotos">Fotos reales <span class="cnt" id="photoCnt"></span></div>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="section-title">Ficha técnica <span class="cnt">típica · "este carro o similar"</span></div>
+  <div class="tblwrap"><table class="tbl stack" id="specs"><thead><tr><th>Carro</th><th>Tipo</th><th class="n">Medidas (m)</th><th>Motor</th><th>Combustible</th><th>Tracción</th><th>Cajuela</th><th>Asientos</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="section-title">Todas las ofertas <span class="cnt">USD · verificadas el 1 dic</span></div>
+  <div class="tblwrap"><table class="tbl stack" id="money"><thead><tr><th>Plan</th><th>Carro</th><th class="n">Al reservar</th><th class="n">Al recoger</th><th class="n">Alquiler</th><th class="n">Con depósito</th><th>Link</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="section-title">Lo que hay que saber <span class="cnt" id="stepsCnt"></span></div>
+  <ol class="steps" id="steps"></ol>
+
+  <div class="section-title">Lo que probé y no entra</div>
+  <div class="left" id="left"></div>
+
+  <p class="credits">
+    Los modelos 3D muestran el tipo de carrocería con las medidas reales de cada carro; no son réplicas del diseño de ningún fabricante, y los colores son de muestra.
+    Fotos de Wikimedia Commons (cada foto enlaza a su página con autor y licencia, CC BY-SA u otra libre). Precios de DiscoverCars; el proveedor es Finalrentals (Regional Car Rentals en Pearson).
+    No está claro si el total incluye el 13% de impuesto de Ontario: preguntalo al +1 647-298-3251.
+  </p>
+</div>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto"><button class="btn x" id="lbX" type="button">Cerrar ✕</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
+
+<nav class="tabbar">
+  <a href="toronto.html"><span class="ic">🍁</span><span>Toronto</span></a>
+  <a href="ahorro.html"><span class="ic">🐷</span><span>Ahorro</span></a>
+  <a href="inventario.html"><span class="ic">🎒</span><span>Inventario</span></a>
+  <a href="costos.html"><span class="ic">💰</span><span>Costos</span></a>
+  <a class="on" href="auto.html"><span class="ic">🚗</span><span>Auto</span></a>
+  <a href="viaje.html"><span class="ic">🎞️</span><span>Show</span></a>
+</nav>
+
+<script src="auto-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="auto-3d.js"></script>
+<script>
+{
+/* ---------- candado (contraseña) ---------- */
+const PW_HASH='3a5d0939c831f7cf107b670b1235ccd952fb9cb3cf35e3098ee5c02b3734ed1f';
+const KEY='jm-auto-ok';
+let started=false;
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function unlock(){document.body.classList.remove('locked');if(!started){started=true;start();}}
+let ok=false;try{ok=localStorage.getItem(KEY)===PW_HASH;}catch(e){}
+if(ok) unlock(); else setTimeout(()=>{const i=document.getElementById('gatePw');if(i)i.focus();},50);
+document.getElementById('gateForm').addEventListener('submit',async e=>{e.preventDefault();
+  const v=document.getElementById('gatePw').value.trim(), err=document.getElementById('gateErr');
+  try{ if(await sha(v)===PW_HASH){try{localStorage.setItem(KEY,PW_HASH);}catch(_){} err.textContent=''; unlock();} else {err.textContent='Contraseña incorrecta';} }
+  catch(_){err.textContent='Este navegador no puede verificar la contraseña';}
+});
+
+/* ---------- página ---------- */
+const $=id=>document.getElementById(id);
+const m$=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=id=>'img/autos/'+id+'.webp';
+const fileUrl=f=>COMMONS+encodeURIComponent(f.replace(/ /g,'_'));
+PLANS.forEach(p=>{p.cars.forEach(c=>{c.pick=!!c.pick;c.pickup=Math.round((c.tot-c.now)*100)/100;c.all=Math.round((c.tot+DEPOSIT)*100)/100;c.url=p.pre+c.code+'?sq='+p.sq;});p.cars.sort((a,b)=>a.all-b.all);});
+const PAINTS=['#e9e8e4','#c3c7cb','#5d636b','#151719','#a3242a','#2c4a6e'];
+let plan=PLANS[0], car=plan.cars.find(c=>c.pick)||plan.cars[0], show=null, paint=null;
+
+function start(){
+  renderPlans(); renderTables(); renderLeft();
+  try{ show=AutoShowroom($('stage')); }
+  catch(e){ $('stage').insertAdjacentHTML('beforeend','<div class="nogl">El 3D no cargó en este navegador. Todo lo demás funciona: elegí un carro abajo.</div>'); }
+  selectPlan(plan.key, true);
+}
+function renderPlans(){
+  $('plans').innerHTML=PLANS.map(p=>{const lo=p.cars[0].all,hi=p.cars[p.cars.length-1].all;
+    return `<button class="plan" data-p="${p.key}" aria-pressed="false"><span class="t">${esc(p.name)} <span class="tag">${esc(p.tag)}</span></span><div class="w">${esc(p.when)}</div><div class="p">${p.cars.length} carros · <b>${m$(lo)}</b>${p.cars.length>1?' – <b>'+m$(hi)+'</b>':''} con depósito · tope ${m$(p.limit)}</div></button>`}).join('');
+}
+$('plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(b)selectPlan(b.dataset.p);});
+function selectPlan(k,first){
+  plan=PLANS.find(p=>p.key===k)||PLANS[0];
+  document.querySelectorAll('.plan').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===plan.key)));
+  $('rail').innerHTML=plan.cars.map((c,i)=>{const M=MODELS[c.m];return `<button class="carcard" data-i="${i}" aria-pressed="false"><img src="${img(M.photos[0][0])}" alt="${esc(M.name)}" loading="lazy"><div class="in"><div class="nm">${esc(M.name)}${c.pick?'<em>Mi elección</em>':''}</div><div class="c">${esc(M.cls)} · ${esc(M.good)}</div><div class="pr"><b>${m$(c.all)}</b><span>con depósito</span></div><div class="meter"><i class="${c.all>plan.limit-15?'tight':''}" style="width:${Math.min(100,c.all/plan.limit*100).toFixed(1)}%"></i></div></div></button>`}).join('');
+  $('railCnt').textContent=`${plan.name} · ${plan.when}`;
+  renderSteps();
+  const pick=plan.cars.find(c=>c.pick)||plan.cars[0];
+  selectCar(plan.cars.indexOf(pick));
+}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('.carcard');if(b)selectCar(+b.dataset.i);});
+function selectCar(i){
+  car=plan.cars[i]; const M=MODELS[car.m];
+  document.querySelectorAll('.carcard').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+  $('sRank').textContent=`${i+1} de ${plan.cars.length} · ${plan.name}`+(car.pick?' · mi elección':'');
+  $('sName').textContent=M.name; $('sCls').textContent=`o similar · ${M.cls} · ${M.seats} asientos · ${M.dims.map(d=>d.toFixed(2)).join(' × ')} m`;
+  $('sNow').textContent=m$(car.now); $('sPick').textContent=m$(car.pickup);
+  $('sPickNote').textContent=`Cargo de menor de 25 ${m$(plan.young)}`+(plan.after?` + fuera de horario ${m$(plan.after)}`:'');
+  $('sDays').textContent=`${plan.days} días · ${plan.when}`;
+  $('sTot').textContent=m$(car.tot); $('sAll').textContent=m$(car.all);
+  const left=plan.limit-car.all; $('sBar').style.width=Math.min(100,car.all/plan.limit*100).toFixed(1)+'%'; $('sBar').className=left<15?'tight':'';
+  $('sLeft').innerHTML=`<b>${m$(left)}</b> debajo de tu tope de ${m$(plan.limit)}`;
+  $('sCancel').textContent=`Cancelación gratis hasta el ${plan.cancel}. El link de la oferta vence en 1–2 días: si dice "Page not found", tocá "Buscar de nuevo".`;
+  $('sBook').href=car.url;
+  $('dimtag').textContent=`${M.dims[0].toFixed(2)} × ${M.dims[1].toFixed(2)} × ${M.dims[2].toFixed(2)} m`;
+  renderGallery(M); renderPaints(M);
+  if(show){ show.setCar(M, paint&&paint.m===car.m?paint.c:M.paint); renderSeats(M); }
+}
+function renderGallery(M){
+  $('photoCnt').textContent=`${M.name} · ${M.photos.length} fotos`;
+  $('gallery').innerHTML=M.photos.map(([id,cap,by,file])=>`<figure class="ph"><button type="button" data-src="${img(id)}" data-cap="${esc(M.name+' · '+cap)}"><img src="${img(id)}" alt="${esc(M.name+' · '+cap)}" loading="lazy"></button><figcaption>${esc(cap)}<a href="${esc(fileUrl(file))}" target="_blank" rel="noopener">Foto: ${by?esc(by)+' · ':''}Wikimedia Commons ↗</a></figcaption></figure>`).join('');
+}
+$('gallery').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;$('lbImg').src=b.dataset.src;$('lbImg').alt=b.dataset.cap;$('lbCap').textContent=b.dataset.cap;$('lb').classList.add('on');$('lbX').focus();});
+const closeLb=()=>$('lb').classList.remove('on');
+$('lbX').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb();});addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+function renderPaints(M){
+  const cols=[M.paint,...PAINTS.filter(c=>c!==M.paint)].slice(0,6);
+  const curC=paint&&paint.m===car.m?paint.c:M.paint;
+  $('swatches').innerHTML=cols.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c===curC}"></button>`).join('');
+}
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;paint={m:car.m,c:b.dataset.c};document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(show)show.setPaint(b.dataset.c);});
+let seat='driver';
+function renderSeats(M){
+  const s=[['driver','Manejando'],['passenger','Copiloto'],['back','Atrás']]; if(M.seats>5) s.push(['third','3ª fila']);
+  if(!s.find(x=>x[0]===seat)) seat='driver';
+  $('seats').innerHTML=s.map(([k,l])=>`<button class="chip2" data-seat="${k}" aria-pressed="${k===seat}">${l}</button>`).join('');
+  if(show) show.setSeat(seat);
+}
+$('seats').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b)return;seat=b.dataset.seat;document.querySelectorAll('[data-seat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(show)show.setSeat(seat);});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(!show)return;const m=b.dataset.mode;show.setMode(m);if(m==='int')show.setSeat(seat);
+  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('hint').textContent=m==='int'?'Arrastrá para mirar alrededor':'Arrastrá para girar · rueda para acercar';
+  $('gyroBtn').hidden=!(m==='int'&&'DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);}));
+let gyroOn=false;
+$('gyroBtn').addEventListener('click',async()=>{if(!show)return;gyroOn=await show.toggleGyro(!gyroOn);$('gyroBtn').textContent=gyroOn?'Usar el dedo':'Mover el teléfono';});
+$('fsBtn').addEventListener('click',()=>{const s=$('stage');try{if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen();else if(s.webkitRequestFullscreen)s.webkitRequestFullscreen();}catch(e){}});
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'Salir':'Pantalla completa';});
+
+function renderTables(){
+  const used=[...new Set(PLANS.flatMap(p=>p.cars.map(c=>c.m)))].sort((a,b)=>MODELS[a].dims[0]*MODELS[a].dims[2]-MODELS[b].dims[0]*MODELS[b].dims[2]);
+  $('specs').tBodies[0].innerHTML=used.map(k=>{const M=MODELS[k];return `<tr><td data-l="Carro">${esc(M.name)}</td><td data-l="Tipo">${esc(M.cls)}</td><td class="n" data-l="Medidas">${M.dims.map(d=>d.toFixed(2)).join(' × ')}</td><td data-l="Motor">${esc(M.eng)}</td><td data-l="Combustible">${esc(M.fuel)}</td><td data-l="Tracción">${esc(M.drive)}</td><td data-l="Cajuela">${esc(M.trunk)}</td><td data-l="Asientos">${M.seats}</td></tr>`}).join('');
+  $('money').tBodies[0].innerHTML=PLANS.flatMap(p=>p.cars.map(c=>`<tr class="${c.pick?'pick':''}"><td data-l="Plan">${esc(p.name)}</td><td data-l="Carro">${esc(MODELS[c.m].name)}${c.pick?' · mi elección':''}</td><td class="n" data-l="Al reservar">${m$(c.now)}</td><td class="n" data-l="Al recoger">${m$(c.pickup)}</td><td class="n" data-l="Alquiler">${m$(c.tot)}</td><td class="n" data-l="Con depósito"><b>${m$(c.all)}</b></td><td data-l="Link"><a href="${esc(c.url)}" target="_blank" rel="noopener">Reservar ↗</a></td></tr>`)).join('');
+}
+function renderSteps(){
+  const six=plan.key==='six', pick=plan.cars.find(c=>c.pick)||plan.cars[0], need=pick.pickup+DEPOSIT;
+  const S=[
+    ['Antes de reservar','Confirmá que tenés la licencia hace <b>2 años o más</b> (lo piden). Escribile a Finalrentals al +1 647-298-3251: <span>¿el total incluye el impuesto de 13%?, ¿el depósito es CAD 350?</span> Pedí la respuesta por escrito.'],
+    ['3 dic','Reservás después del corte de la tarjeta, así lo que pagás al reservar cae en el estado que vence el 30. <span>Solo vos vas como conductor: agregar a Jime cuesta extra.</span>'],
+    ['Antes del 23 dic',`Permiso internacional de conducir (tu licencia está en español) y la tarjeta de crédito a tu nombre con unos <b>${m$(need)}</b> libres para lo que pagás al recoger + el depósito. <span>Débito no sirve para el depósito.</span>`],
+    [plan.cancel,'Último momento para cancelar gratis.'],
+    six?['Jue 24 dic','Aterrizan 6:10 AM. Después de migración y maletas, a eso de las 10:30 llamá al +1 647-298-3251, decí tu número de puerta y te recoge el shuttle. <b>Recogés a las 11:00</b>: antes es fuera de horario (+$56). Grabá un video del carro por todos lados y del nivel de gasolina, y preguntá si tiene llantas de invierno y cómo es la devolución.']
+       :['Dom 27 dic','UP Express de Mount Dennis a Pearson y llamá al shuttle al +1 647-298-3251. Recogés a las 11:00. Video del carro por todos lados y de la gasolina; preguntá por llantas de invierno y cómo es la devolución.'],
+    ['Cada noche',`Confirmá con Alex que hay espacio para parquear en el Airbnb las ${six?6:4} noches.`],
+    ['Manejando','Google Maps con "evitar peajes": la 407 cobra por placa y la rentadora suma cargos. Niagara queda a ~1 h 30 por la QEW.'],
+    six?['Mié 30 dic, 11:00','Devolvés con la misma gasolina que te lo dieron y tomás el UP Express al centro. El depósito se libera en unos días.']
+       :['Jue 31 dic, 11:00','Devolvés con la misma gasolina y tomás el UP Express al centro. El depósito se libera en unos días.']
+  ];
+  $('steps').innerHTML=S.map(([d,t])=>`<li><span class="d">${esc(d)}</span><p>${t}</p></li>`).join('');
+  $('stepsCnt').textContent=plan.name;
+}
+function renderLeft(){ $('left').innerHTML=LEFT_OUT.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join(''); }
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
