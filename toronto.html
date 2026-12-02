@@ -66,6 +66,7 @@
   <button class="chip" data-cat="viral"><span class="i">📸</span>Virales</button>
   <button class="chip" data-cat="finde"><span class="i">🎆</span>Año Nuevo</button>
   <button class="chip" data-cat="museo"><span class="i">🦖</span>Museos</button>
+  <button class="chip" data-cat="zaza"><span class="i">🌿</span>Zaza</button>
 </div>
 
 <aside class="win" id="win">
@@ -134,6 +135,7 @@ Tarifa Saver: <b>no se puede cambiar</b>. En Porter hacés el check-in directo c
 <div class="tdo"><b>Wonderland WinterFest (dom 27)</b><span>Abre solo en fechas seleccionadas: confirmá que el 27 opere. Abre de 3 a 9 PM. Online sale un poco más barato que en la puerta.</span></div>
 <div class="tdo"><b>Opcional · Raptors vs Clippers (vie 1 ene, 7:30 PM)</b><span>El único partido en casa del viaje, en Scotiabank Arena (pegado a Union). Ticketmaster; mirá precios ya. No está en el presupuesto.</span></div>
 <div class="tdo"><b>Niagara (mar 29)</b><span>Butterfly Conservatory y Clifton Hill Fun Pass: se pagan en la puerta.</span></div>
+<div class="tdo"><b>🌿 Zaza · reglas rápidas</b><span>Solo tiendas legales (las 10 del mapa): cierran a más tardar a las 11 PM, así que una "dispensary 24 horas" no es legal. Hay que tener 19+ y llevar el pasaporte. Máximo 30 g encima. Nada en el auto, ni de pasajero, y no se maneja después. En el Airbnb, revisá las reglas de Isaac antes de fumar. No lo lleven en el vuelo de vuelta: sacarlo de Canadá es ilegal y en Costa Rica también.</span></div>
 <div class="tdo date"><b>Antes del 15 dic</b><span>Confirmá la plata de tu papá: el plan de 🐷 Ahorro cuenta con ella.</span></div>
 <div class="tdo date"><b>1 ene · Air Transat</b><span>Mandar los datos de pasajeros a Kiwi (24 h antes).</span></div>
 </div></div>
@@ -162,7 +164,7 @@ function renderBudget(r){const el=document.getElementById('budget');if(!el)retur
 const CFG={start:[2026,11,24],tz:'America/Toronto',wxKey:'tor26:wx',
   wxLocs:{tor:[43.65,-79.38],nia:[43.09,-79.07]},wxDay:{0:'tor',1:'tor',2:'tor',3:'tor',4:'tor',5:'nia',6:'tor',7:'tor',8:'tor',9:'tor'},
   cities:['Toronto','Niagara Falls','Halton Hills'],panel:BAL_HTML,
-  spotGroups:[{k:'burger',label:'🍔 Burgers virales'},{k:'kbbq',label:'🔥 Korean BBQ'},{k:'jbbq',label:'🥩 Japanese BBQ y wagyu'},{k:'steak',label:'🥩 Steaks'},{k:'food',label:'🍰 Comida viral y antojos'},{k:'hype',label:'👟 Hype y streetwear'},{k:'thrift',label:'🧥 Thrift y vintage'},{k:'temporada',label:'🎄 Temporada (solo en diciembre)'},{k:'planes',label:'🎟️ Planes y noche'},{k:'animales',label:'🐾 Animales y Niagara'}],panelTitle:'Plan y presupuesto',nowText:'10 días · Toronto + Niagara',
+  spotGroups:[{k:'burger',label:'🍔 Burgers virales'},{k:'kbbq',label:'🔥 Korean BBQ'},{k:'jbbq',label:'🥩 Japanese BBQ y wagyu'},{k:'steak',label:'🥩 Steaks'},{k:'food',label:'🍰 Comida viral y antojos'},{k:'hype',label:'👟 Hype y streetwear'},{k:'thrift',label:'🧥 Thrift y vintage'},{k:'temporada',label:'🎄 Temporada (solo en diciembre)'},{k:'planes',label:'🎟️ Planes y noche'},{k:'animales',label:'🐾 Animales y Niagara'},{k:'zaza',label:'🌿 Zaza · tiendas legales de cannabis'}],panelTitle:'Plan y presupuesto',nowText:'10 días · Toronto + Niagara',
   center:[43.75,-79.45],zoom:8,stayBtn:'Ver Airbnb',
   onPanel(){renderBudget(RATES);fetch('https://open.er-api.com/v6/latest/CAD').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.USD&&d.rates.CRC)renderBudget({usd:d.rates.USD,crc:d.rates.CRC});}).catch(()=>{});}};
 </script>
