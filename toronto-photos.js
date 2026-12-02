@@ -3,9 +3,12 @@
    Lugares: Wikimedia Commons (autor y licencia en credit). Comida: Unsplash, fotos de referencia del plato. */
 window.PHOTOS = {
  "airbnb":{photos:[
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1685940623584538142/original/8b399bec-72d2-4935-928a-11faa9fdf76f.jpeg?im_w=960",caption:"El cuarto"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1685940623584538142/original/3549abc9-1f46-44f5-8918-a7fae2c9d08f.jpeg?im_w=960",caption:"Sala y cocina"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1685940623584538142/original/45cd48e8-3abc-4b2f-b891-76c8a04a109c.jpeg?im_w=960",caption:"Cocina completa"}
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/931c499b-c5a1-4e9f-9913-f30d620b3e47.jpeg?im_w=960",caption:"La sala"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/8ee22288-0ff9-4c1b-aa97-f026dc989a52.jpeg?im_w=960",caption:"Sala con TV"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/cbc0088a-a3d7-443d-969c-2c3d3c22cdc7.jpeg?im_w=960",caption:"Cocina con isla"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/a381b908-7594-4abe-9103-87cef3193db6.jpeg?im_w=960",caption:"Cocina completa"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/764b1d4f-1cca-4316-9546-a219e6c81540.jpeg?im_w=960",caption:"La suite"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/6b6403c2-e2f9-4d3d-9739-b21ce9bfbea7.jpeg?im_w=960",caption:"La suite"}
  ]},
  "yyz":{photos:[
   {url:"img/w-interior-of-toronto-pearson-international-airport.jpg",m:"img/m/w-interior-of-toronto-pearson-international-airport.jpg",thumb:"img/t/w-interior-of-toronto-pearson-international-airport.jpg",caption:"Terminal 1 de Pearson",credit:"Foto: Daniel Case · CC BY-SA 3.0"},
