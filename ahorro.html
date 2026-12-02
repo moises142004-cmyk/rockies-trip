@@ -153,7 +153,7 @@
     <div>
       <div class="section-title">Pagables <span class="cnt" id="outCnt"></span></div>
       <div class="flow" style="margin-bottom:6px">
-        <label>🚗 Seguro del auto (Hertz, 4 días)</label>
+        <label>🚗 Auto reservado (Final Rentals, 4 días)</label>
         <div class="seg2" id="segSeguro"></div>
         <div class="note" id="segNote"></div>
       </div>
@@ -200,14 +200,15 @@
 /* Números base: ingresos y gastos del 15 nov al 15 dic + costos del viaje.
    Lo que edités se guarda en el localStorage de este dispositivo. */
 const KEY='rockies:plata:v1';
-/* Hertz YYZ, dom 27 dic 10 AM → jue 31 dic 10 AM, edad 20–24, Nissan Versa o similar, total en el mostrador (USD) */
-const CAR={std:{usd:492.06,n:'Mi tarjeta cubre daños · Estándar'},inc:{usd:588.38,n:'Hertz Inclusiva'}};
+/* Auto reservado: Final Rentals (Mississauga), dom 27 dic 11 AM → jue 31 dic 11 AM, Toyota Camry o similar, cobertura total (CAD) */
+const CAR={cad:580.40,paid:408.40,counter:172,dep:350,n:'Final Rentals · Camry o similar · cobertura total'};
 const TRIP=[
-  {id:'airbnb',ic:'🛏',n:'Airbnb · 9 noches',v:488340,w:'11 dic',wk:4,flag:'Se cobra el 11 de diciembre · cancelación gratis hasta el 19 dic'},
-  {id:'carro',ic:'🚗',n:'Auto Hertz · 4 días (27 → 31 dic)',car:1,w:'27 dic · en el mostrador',wk:7,flag:'Versa o Corolla · recargo de menores de 25 incluido · más un depósito retenido'},
+  {id:'airbnb',ic:'🛏',n:'Airbnb · 9 noches',v:488340,w:'Con el bono',wk:4,flag:'Lo único que falta pagar antes del viaje: apenas caiga el bono (si no, Airbnb lo cobra solo el 11 dic) · cancelación gratis hasta el 19 dic'},
+  {id:'carro',ic:'🚗',n:'Auto Final Rentals · 4 días (27 → 31 dic)',car:1,w:'C$408.40 pagado · C$172 el 27',wk:7,flag:'Camry o similar · cobertura total · C$172 en el mostrador (menor de 25 + fuera de horario) · más C$350 de depósito retenido'},
   {id:'gas',ic:'⛽',n:'Gasolina + parqueos',cad:125,var:1,w:'24 dic – 2 ene',wk:8,flag:'~500 km de gasolina (~C$45) + parqueos en Niagara, Casa Loma, Yorkville y Kensington (~C$80)'},
-  {id:'tours',ic:'🎟️',n:'Actividades',cad:560,var:1,w:'Antes del viaje · online',wk:3,flag:'CityPASS x2 ~C$305 · Wonderland ~C$100 · Butterfly + Clifton Hill ~C$135 · trineo ~C$20'},
-  {id:'transp',ic:'🚆',n:'UP Express + TTC',cad:150,var:1,w:'24 dic – 2 ene',wk:8,flag:'Aeropuerto, ir y devolver el auto, y los días sin auto'},
+  {id:'tours',ic:'🎟️',n:'Actividades',cad:573,var:1,w:'CityPASS ya pagada',wk:3,flag:'CityPASS x2 US$222.20 (pagada) · Wonderland ~C$100 · Butterfly + Clifton Hill ~C$135 · trineo ~C$20'},
+  {id:'transp',ic:'🚆',n:'UP Express, TTC y Uber',cad:185,var:1,w:'24 dic – 2 ene',wk:8,flag:'Aeropuerto, Uber a la rentadora y de vuelta a Pearson, y los días sin auto'},
+  {id:'seguro',ic:'🩺',n:'Seguro de viaje INS · los dos',usd:152.42,w:'Pagado 2 dic',wk:1,flag:'Opción 2 · US$100 mil en gastos médicos · 23 dic – 2 ene'},
   {id:'comida',ic:'🍽️',n:'Comida · tu parte',v:200000,var:1,w:'24 dic – 2 ene',wk:8,flag:'El plan para los dos es ~₡430 mil (con el Korean BBQ y las burgers virales): Jime trae ~₡230 mil aparte para su parte'},
   {id:'regalos',ic:'🎁',n:'Regalos',v:100000,var:1,w:'Diciembre',wk:5},
   {id:'idp',ic:'🪪',n:'Permiso internacional de conducir',v:49000,w:'Esta semana',wk:1,flag:'Automóvil Club, Sabana Sur (precio 2025, confirmalo)'}
@@ -264,7 +265,7 @@ const fmtK=n=>{const a=Math.abs(n),sg=n<0?'−':'';return a>=1e6?sg+'₡'+(a/1e6
 const cad=n=>Math.round(n/S.rCad).toLocaleString('en-US');
 const tdef=id=>TRIP.find(t=>t.id===id);
 function crc(st){const d=tdef(st.id);if(st.manual)return +st.v||0;
-  if(d.car)return CAR[S.seguro].usd*S.rUsd; if(d.cad)return d.cad*S.rCad; if(d.usd)return d.usd*S.rUsd; return d.v;}
+  if(d.car)return CAR.cad*S.rCad; if(d.cad)return d.cad*S.rCad; if(d.usd)return d.usd*S.rUsd; return d.v;}
 function calc(o={}){
   const firm=!!o.firm;
   const inItems=S.cobra.filter(c=>c.on&&!(firm&&c.sup));
@@ -336,13 +337,11 @@ function render(){
   document.getElementById('timeline').innerHTML=steps.sort((a,b)=>a.wk-b.wk).map(s=>`<div class="st ${s.k}"><div class="dot"></div><div><div class="w">${s.w}</div><div class="what">${s.t}</div></div><div class="amt ${s.k}">${s.k==='in'?'+':'−'}${fmt(s.a)}</div></div>`).join('');
 
   /* seguro del auto */
-  document.getElementById('segSeguro').innerHTML=Object.entries(CAR).map(([k,c])=>`<button data-seg="${k}" class="${S.seguro===k?'on':''}">${c.n} · US$${Math.round(c.usd)}</button>`).join('');
-  document.getElementById('segNote').innerHTML=S.seguro==='inc'
-    ?`La <b>Inclusiva</b> cubre daños al auto y deja manejar a Jime. Si BAC te confirma que tu tarjeta cubre daños a autos alquilados en Canadá, pasá a Estándar y ahorrás ${fmt((CAR.inc.usd-CAR.std.usd)*S.rUsd)}.`
-    :`<b>Estándar</b>: los daños al auto los cubre tu tarjeta. Pagá el alquiler con esa tarjeta y no aceptes el seguro del mostrador. Confirmalo con BAC antes.`;
+  document.getElementById('segSeguro').innerHTML=`<button class="on">${CAR.n} · C$${CAR.cad.toFixed(2)}</button>`;
+  document.getElementById('segNote').innerHTML=`Ya pagaste <b>C$${CAR.paid.toFixed(2)}</b> (reserva + cobertura total). El 27 en el mostrador: <b>C$${CAR.counter}</b> (menor de 25 + fuera de horario). Te retienen <b>C$${CAR.dep}</b> de depósito y lo liberan al devolverlo.`;
 
   /* filas */
-  const rowT=(t,i)=>{const d=tdef(t.id),a=crc(t),base=d.car?`US$${CAR[S.seguro].usd}`:d.cad?`C$${d.cad}`:d.usd?`US$${d.usd}`:'';
+  const rowT=(t,i)=>{const d=tdef(t.id),a=crc(t),base=d.car?`C$${CAR.cad.toFixed(2)}`:d.cad?`C$${d.cad}`:d.usd?`US$${d.usd}`:'';
     return `<div class="row${t.on?'':' off'}"><div class="ic">${d.ic}</div><div class="nm">${d.n}<small>${d.w}${base&&!t.manual?' · '+base:''}${t.manual&&(d.cad||d.usd||d.car)?' · editado · <a data-rt="'+i+'">volver al cálculo</a>':''}${d.flag?` · <span class="flag">${d.flag}</span>`:''}</small></div><input type="number" inputmode="numeric" data-t="${i}" value="${Math.round(a)}"><button class="tg${t.on?' on':''}" data-tt="${i}">${t.on?'✓':''}</button></div>`;};
   document.getElementById('viajeRows').innerHTML=S.trip.map(rowT).join('')+
     `<div class="row"><div class="ic">🛟</div><div class="nm">Colchón para imprevistos<small>% sobre comida, actividades, transporte, gasolina y regalos = ${fmt(r.buf)}</small></div><input type="number" inputmode="numeric" id="bufIn" value="${S.buffer}"><span style="font-family:var(--mono);font-size:11px;color:var(--mist)">%</span></div>`;
