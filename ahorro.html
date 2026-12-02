@@ -210,8 +210,7 @@ const TRIP=[
   {id:'transp',ic:'🚆',n:'UP Express, TTC y Uber',cad:190,var:1,w:'24 dic – 2 ene',wk:8,flag:'Aeropuerto, Uber con las maletas a Union, UP Express + shuttle gratis a la rentadora, y tranvía y metro'},
   {id:'seguro',ic:'🩺',n:'Seguro de viaje INS · los dos',usd:152.42,w:'Pagado 2 dic',wk:1,flag:'Opción 2 · US$100 mil en gastos médicos · 23 dic – 2 ene'},
   {id:'comida',ic:'🍽️',n:'Comida · tu parte',v:200000,var:1,w:'24 dic – 2 ene',wk:8,flag:'El plan para los dos es ~₡430 mil (con el Korean BBQ y las burgers virales): Jime trae ~₡230 mil aparte para su parte'},
-  {id:'regalos',ic:'🎁',n:'Regalos',v:100000,var:1,w:'Diciembre',wk:5},
-  {id:'idp',ic:'🪪',n:'Permiso internacional de conducir',v:49000,w:'Esta semana',wk:1,flag:'Automóvil Club, Sabana Sur (precio 2025, confirmalo)'}
+  {id:'regalos',ic:'🎁',n:'Regalos',v:100000,var:1,w:'Diciembre',wk:5}
 ];
 const COBRA=[
   {id:'pdr',ic:'🩺',n:'Página Dr',v:198000},
@@ -239,6 +238,7 @@ function usdSync(s){s.cobra.forEach(c=>{if(c.usd)c.v=Math.round(c.usd*s.rUsd);})
 function load(){
   let s=JSON.parse(JSON.stringify(DEF));
   try{const raw=localStorage.getItem(KEY);if(raw)s=Object.assign(s,JSON.parse(raw));}catch(e){}
+  s.trip=s.trip.filter(x=>TRIP.some(t=>t.id===x.id));
   TRIP.forEach(t=>{if(!s.trip.find(x=>x.id===t.id))s.trip.push({id:t.id,on:true});});
   if(!s.cobra.length)s.cobra=JSON.parse(JSON.stringify(COBRA));
   if(!s.vida.length)s.vida=JSON.parse(JSON.stringify(VIDA));
