@@ -105,7 +105,7 @@ const PAYMENTS=[
  {id:"citypass",ic:"🎟️",n:"CityPASS x2 · CN Tower, acuario, zoo, Casa Loma y AGO",usd:222.20,due:"2026-12-02",when:"Comprada 2 dic · CN Tower reservada el 31 dic a las 4:30 PM",how:"",kind:"paid"},
  {id:"ago",ic:"🖼️",n:"Reservar hora en el AGO (con la CityPASS)",free:true,due:"2026-12-20",when:"Cuando decidan el día",how:"Sugerido: vie 1 ene a las 11:30 AM, cuando casi todo lo demás está cerrado. Se reserva con el código de la CityPASS.",kind:"todo"},
  {id:"wonderland",ic:"🎢",n:"Canada's Wonderland WinterFest",cad:100,due:"2026-12-27",when:"27 dic · online o en la puerta",how:"Confirmá que el 27 opere. Online sale un poco más barato que en la puerta.",kind:"counter"},
- {id:"airbnb",ic:"🛏",n:"Airbnb de Isaac · Leslieville · 9 noches",due:"2026-12-15",when:"Apenas caiga el bono",how:"Es lo único que falta pagar antes del viaje. Revisá en la app de Airbnb el monto y la fecha en que se cobra, y pagalo apenas te caiga el bono.",kind:"todo",hot:true},
+ {id:"airbnb",ic:"🛏",n:"Airbnb de Isaac · Leslieville · 9 noches",crc:560620,due:"2026-12-11",when:"Con el bono · si no, se cobra solo el 11 dic",how:"Es lo único que falta pagar antes del viaje. Airbnb lo cobra solo el 11 dic a tu Mastercard: tené la plata ahí para esa fecha (o pagalo antes, apenas caiga el bono).",kind:"todo",hot:true},
  {id:"datos",ic:"📶",n:"Datos en Canadá (eSIM o roaming)",due:"2026-12-20",when:"Antes de volar",how:"Cotizá una eSIM de ~10 días o el roaming de tu operador. Con el mapa offline guardado gastan mucho menos.",kind:"todo"},
  {id:"maleta",ic:"🧳",n:"2ª maleta para la vuelta · opcional",due:"2026-12-20",when:"Antes de volar",how:"Solo si van a comprar mucho: en la app de Kiwi sale más barata que en el aeropuerto.",kind:"todo"},
  {id:"auto",ic:"🚗",n:"Auto Final Rentals · reserva + cobertura total",cad:408.40,due:"2026-12-02",when:"Pagado 2 dic · Toyota Camry o similar · 27 → 31 dic, 11 AM",how:"",kind:"paid"},
@@ -116,7 +116,7 @@ const PAYMENTS=[
 
 /* Presupuesto para 2, en CAD (alineado con la página de Ahorro) */
 const COSTS=[
- ["🛏","Hospedaje · Airbnb de Isaac (Leslieville) 9 noches","Estimado con el monto del Airbnb anterior (₡488.340): falta el monto real · lo pagás con el bono",1527],
+ ["🛏","Hospedaje · Airbnb de Isaac (Leslieville) 9 noches","₡560.620 · se cobra el 11 dic a tu Mastercard (lo cubrís con el bono)",1754],
  ["🍽️","Comida","~₡430.000 para los dos · wagyu steak en Maxime's ~$150 + almuerzo Katsugyu ~$115 + Korean BBQ AYCE ~$115 + 3 cenas lindas ~$330 + burgers y sándwiches virales + barato el resto",1359],
  ["🎟️","Actividades","CityPASS x2 US$222.20, ya pagada (CN Tower, acuario, zoo, Casa Loma y AGO) · Wonderland $100 · Niagara $135 · trineo ~$20",573],
  ["🚗","Auto Final Rentals 4 días · 27 → 31 dic","Toyota Camry o similar con cobertura total: C$408.40 ya pagados + C$172 en el mostrador (menor de 25 + fuera de horario) = C$580.40. Depósito de C$350 retenido que se libera. Gasolina ~$45 + parqueos ~$80",705],
