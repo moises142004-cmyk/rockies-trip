@@ -154,6 +154,10 @@
     <div class="pays" id="iPend"></div>
     <div class="totline"><span>Falta que te entre</span><b id="iPendT"></b></div>
 
+    <div class="section-title">Enero · después del viaje (no suma en diciembre)</div>
+    <div class="pays" id="enero"></div>
+    <div class="totline"><span>Lo cubre el salario del 31 dic / 1 ene</span><b id="eneroT"></b></div>
+
     <div class="info" id="deposito" style="margin-top:10px"></div>
 
     <details class="old" id="doneBox"><summary id="doneSum">Ya pagado y ya llegó</summary><div class="pays" id="done" style="margin-top:10px"></div></details>
@@ -240,7 +244,8 @@ function payRow(x, kind){
 function renderMine(){
   if(!D) return;
   $('periodo').textContent = D.periodo;
-  const I = D.ingresos, G = D.gastos.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const I = D.ingresos, ALL = D.gastos.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const G = ALL.filter(x=>!x.despues), JAN = ALL.filter(x=>x.despues);
   const iOn = x => isOn('i:'+x.id, x.llego), gOn = x => isOn('g:'+x.id, x.pagado);
   const sum = (a,f) => a.filter(f).reduce((s,x)=>s+val(x),0);
   const inT = sum(I,()=>1), inP = sum(I,x=>!iOn(x)), outT = sum(G,()=>1), outP = sum(G,x=>!gOn(x));
@@ -248,9 +253,9 @@ function renderMine(){
   $('sum').innerHTML = `
     <div class="k"><div class="t">Falta que te entre</div><div class="v amber">${crc(inP)}</div><div class="s">de ${crc(inT)} · ya llegó ${crc(inT-inP)}</div></div>
     <div class="k"><div class="t">Falta pagar</div><div class="v bad">${crc(outP)}</div><div class="s">de ${crc(outT)} · ya pagado ${crc(outT-outP)}</div></div>
-    <div class="k"><div class="t">Al final te sobran</div><div class="v good">${crc(after)}</div><div class="s">si te llega todo y pagás todo, con lo del viaje incluido</div></div>`;
+    <div class="k"><div class="t">Al final te sobran</div><div class="v good">${crc(after)}</div><div class="s">en diciembre, si te llega todo y pagás todo (lo de enero va aparte)</div></div>`;
   $('alerta').innerHTML = '⚠ ' + esc(D.alerta);
-  const enT = G.filter(x=>x.tarjeta&&!gOn(x));
+  const enT = ALL.filter(x=>x.tarjeta&&!gOn(x));
   $('hoy').innerHTML = `💵 ${esc(D.hoy)}`;
   /* cuentas: débito = lo que sobra al final; crédito = límite − financiamiento − lo del viaje que sigue en la tarjeta */
   const C = D.cuentas||{}, cr = C.credito||{}, X = usdCrc(), fu = D.financiamientoUsd||0;
@@ -259,7 +264,7 @@ function renderMine(){
   const libreHoy = (cr.limitUsd||0) - fu - enTusd, libreViaje = (cr.limitUsd||0) - fu - despUsd, depUsd = (cr.depositoCad||0)*rates.usd;
   $('cuentas').innerHTML = `
     <div class="k"><div class="t">${esc((C.debito||{}).n||'Débito')}</div><div class="v good">${crc(after)}</div>
-      <div class="s">Te queda cuando te llegue todo y pagués todo, incluido lo que pagás de la tarjeta al volver (el Airbnb sale de acá el 11 dic).</div></div>
+      <div class="s">Te queda en diciembre cuando te llegue todo y pagués todo (el Airbnb sale de acá el 11 dic). Lo de enero va aparte.</div></div>
     <div class="k"><div class="t">${esc(cr.n||'Crédito')} · límite US$${fmt(cr.limitUsd)}</div><div class="v amber">US$${fmt(libreViaje)} libres en el viaje</div>
       <div class="s">Hoy: US$${fmt(libreHoy)}. Pagás el auto antes de irte → US$${fmt(libreViaje)}. ${enT.filter(x=>x.despues).map(x=>esc(x.n.replace(' · en la tarjeta',''))).join(' y ')} siguen en la tarjeta: los pagás después del viaje${fu?`; el financiamiento (US$${fu}) también`:''}. Del 27 al 31 retienen ~US$${fmt(depUsd)} del depósito del auto → <b>~US$${fmt(libreViaje-depUsd)} libres esos días</b>. Solo por si acaso: no cuenta para gastar.</div>
       <div class="bar"><i style="width:${Math.max(0,Math.min(100,libreViaje/(cr.limitUsd||1)*100))}%"></i></div></div>`;
@@ -271,8 +276,10 @@ function renderMine(){
   $('gPendT').textContent = crc(outP);
   $('iPend').innerHTML = I.filter(x=>!iOn(x)).map(x=>payRow(x,'i')).join('') || '<div class="empty">Ya te llegó todo 🎉</div>';
   $('iPendT').textContent = crc(inP);
+  $('enero').innerHTML = JAN.filter(x=>!gOn(x)).map(x=>payRow(x,'g')).join('') || '<div class="empty">Nada para enero</div>';
+  $('eneroT').textContent = crc(JAN.filter(x=>!gOn(x)).reduce((s,x)=>s+val(x),0));
   $('deposito').innerHTML = '🔒 ' + esc(D.deposito);
-  const done = [...G.filter(gOn).map(x=>payRow(x,'g')), ...I.filter(iOn).map(x=>payRow(x,'i'))];
+  const done = [...ALL.filter(gOn).map(x=>payRow(x,'g')), ...I.filter(iOn).map(x=>payRow(x,'i'))];
   $('done').innerHTML = done.join(''); $('doneSum').textContent = `Ya pagado y ya llegó · ${done.length}`;
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('.ck[data-k]'); if(!b) return;
