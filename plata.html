@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plata · Jime & Moi — Toronto + Niagara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0F18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jime & Moi">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png">
+<style>
+.synced{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist-dim)}
+.synced .pip{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.synced.off .pip{background:var(--bad);box-shadow:none}
+.totalcard{background:linear-gradient(160deg,rgba(245,166,35,.14),rgba(15,23,37,.72) 60%);border:1px solid var(--hair);border-radius:18px;padding:20px 22px;backdrop-filter:blur(18px);margin:0 2px}
+.totalcard .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.totalcard .big{font-family:var(--disp);font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:8px 0 2px}
+.totalcard .big .cur{font-size:18px;font-weight:600;color:var(--mist);margin-left:6px}
+.conv{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.conv .c .v{font-family:var(--disp);font-size:18px;font-weight:600;color:var(--frost)}
+.conv .c .k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist-dim);margin-top:2px}
+.conv .c .v.amber{color:var(--amber)} .conv .c .v.glacier{color:var(--glacier)}
+.budget{display:flex;align-items:center;gap:12px;margin:16px 2px 0;flex-wrap:wrap}
+.budget .f{display:flex;align-items:center;gap:8px}
+.budget input{width:130px}
+.bbar{height:8px;border-radius:5px;background:var(--hair-2);overflow:hidden;flex:1;min-width:140px}
+.bbar i{display:block;height:100%;border-radius:5px;transition:width .35s;background:linear-gradient(90deg,var(--good),var(--glacier))}
+.bbar i.over{background:linear-gradient(90deg,var(--warn),var(--bad))}
+.bnote{font-family:var(--mono);font-size:10px;color:var(--mist)} .bnote b{color:var(--frost)}
+.rates{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:13px;margin:18px 2px;backdrop-filter:blur(16px)}
+.rates .f{flex:1;min-width:140px}
+.rates .note{flex-basis:100%;font-family:var(--mono);font-size:9.5px;color:var(--mist-dim);letter-spacing:.04em}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:13px;margin:0 2px 8px;backdrop-filter:blur(16px)}
+.addbar .f{flex:1;min-width:120px} .addbar .f.concept{flex:2;min-width:170px} .addbar .f.amt{max-width:130px}
+.addbar .btn{height:38px}
+.catrow{display:flex;align-items:center;gap:12px;padding:9px 2px}
+.catrow .ic{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--panel-2);border:1px solid var(--hair)}
+.catrow .cname{font-family:var(--disp);font-size:14px;font-weight:600;flex:1}
+.catrow .camt{font-family:var(--disp);font-size:15px;font-weight:600;color:var(--amber)}
+.catbar{height:6px;border-radius:4px;background:var(--hair-2);overflow:hidden;margin:0 2px 6px 48px}
+.catbar i{display:block;height:100%;border-radius:4px}
+.lines{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px 48px}
+.line{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--hair-2);border-radius:10px;background:rgba(255,255,255,.02)}
+.line .lc{font-size:13.5px;color:var(--frost);flex:1;min-width:0}
+.line .la{font-family:var(--mono);font-size:13px;color:var(--frost);white-space:nowrap}
+.line .la small{color:var(--mist-dim);font-size:10px;margin-left:5px}
+.del{appearance:none;border:0;background:transparent;color:var(--mist-dim);cursor:pointer;font-size:16px;padding:4px;border-radius:6px;transition:.14s}
+.del:hover{color:var(--bad);background:rgba(236,140,118,.1)}
+.empty{text-align:center;color:var(--mist-dim);font-size:13px;padding:40px 0;font-family:var(--mono)}
+.foot{margin-top:30px;text-align:center}
+/* ── Qué pagar primero ── */
+.paysum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 2px 14px}
+.paysum .k{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:12px 14px}
+.paysum .k .t{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.paysum .k .v{font-family:var(--disp);font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.paysum .k .s{font-size:11px;color:var(--mist);margin-top:2px}
+.pays{display:flex;flex-direction:column;gap:8px;margin:0 2px}
+.pay{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--hair);border-radius:14px;background:var(--panel);backdrop-filter:blur(14px);position:relative}
+.pay::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--hair)}
+.pay.hot::before{background:var(--bad)} .pay.soon::before{background:var(--amber)} .pay.later::before{background:var(--glacier)} .pay.done::before{background:var(--good)}
+.pay.done{opacity:.55}
+.pay .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--panel-2);border:1px solid var(--hair)}
+.pay .nm{font-family:var(--disp);font-size:14.5px;font-weight:600;color:var(--frost);line-height:1.3}
+.pay .wh{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px;color:var(--mist)}
+.pay.hot .wh{color:var(--bad)} .pay.soon .wh{color:var(--amber)}
+.pay .how{font-size:12.5px;color:#C7D3E2;line-height:1.5;margin-top:6px}
+.pay .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pay .am{font-family:var(--disp);font-size:15px;font-weight:600;color:var(--frost);white-space:nowrap;text-align:right}
+.pay .am small{display:block;font-family:var(--mono);font-size:10px;color:var(--mist-dim);font-weight:400}
+.ck{appearance:none;cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 11px;border:1px solid var(--hair);background:transparent;color:var(--mist);white-space:nowrap}
+.ck.on{background:var(--good);border-color:var(--good);color:#0A1A0E;font-weight:700}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist-dim);white-space:nowrap}
+.plan{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:6px 14px;margin:0 2px}
+.prow{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair-2);align-items:start}
+.prow:last-child{border-bottom:0}
+.prow .pn{font-size:13.5px;color:var(--frost)} .prow .pd{font-size:11.5px;color:var(--mist);margin-top:2px;line-height:1.45}
+.prow .pv{font-family:var(--disp);font-weight:600;color:var(--amber);white-space:nowrap}
+.old{margin:14px 2px 0;border:1px dashed var(--hair);border-radius:14px;padding:10px 14px}
+.old .del{display:none}
+.old summary{cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+@media (max-width:640px){.paysum{grid-template-columns:1fr}.pay{grid-template-columns:30px 1fr}.pay .rt{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between}}
+@media (max-width:640px){
+  .totalcard .big{font-size:34px}
+  .addbar .f,.addbar .f.concept,.addbar .f.amt{flex-basis:100%;max-width:none}
+  .lines,.catbar{margin-left:0}
+}
+
+.lock{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:18px;margin:0 2px 18px;backdrop-filter:blur(16px)}
+.lock h3{font-family:var(--disp);font-size:16px;margin:0 0 4px} .lock p{font-size:12.5px;color:var(--mist);margin:0 0 12px}
+.lock form{display:flex;gap:8px;flex-wrap:wrap} .lock input{flex:1;min-width:180px}
+.lock .err{color:var(--bad);font-family:var(--mono);font-size:10px;margin-top:8px;min-height:12px}
+.sumc .v.good{color:var(--good)} .sumc .v.amber{color:var(--amber)} .sumc .v.bad{color:var(--bad)}
+.alert{margin:0 2px 14px;padding:11px 14px;border-radius:12px;border:1px solid rgba(236,140,118,.45);background:rgba(236,140,118,.08);font-size:12.5px;color:#F2D3CB;line-height:1.5}
+.info{margin:0 2px 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--hair);background:var(--panel);font-size:12.5px;color:#C7D3E2;line-height:1.5}
+.pay.inc::before{background:var(--glacier)} .pay.inc.done::before{background:var(--good)}
+.fuera .pay::before{background:var(--amber)}
+.totline{display:flex;justify-content:space-between;align-items:baseline;margin:8px 4px 0;font-family:var(--mono);font-size:11px;color:var(--mist)} .totline b{font-family:var(--disp);font-size:16px;color:var(--frost)}
+.lockedonly{display:none} body.unlocked .lockedonly{display:block} body.unlocked .lock{display:none}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="page">
+<header class="pagehdr">
+  <div class="brand"><a class="mark" href="toronto.html">Jime <em>&amp;</em> Moi</a><span class="dot"></span><span class="sub">Toronto + Niagara</span></div>
+  <nav class="sections">
+    <a href="toronto.html"><span class="ic">🍁</span>Toronto</a>
+    <a class="on" href="plata.html"><span class="ic">💰</span>Plata</a>
+    <a href="inventario.html"><span class="ic">🎒</span>Inventario</a>
+    <a href="viaje.html"><span class="ic">🎞️</span>Presentación</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Plata · <span id="periodo">15 nov – 15 dic</span></div>
+    <h1>Lo que <em>falta</em></h1>
+    <p>Tus entradas y salidas en una sola página. Tocá un pago cuando lo hagás y una entrada cuando te llegue: se guarda en vivo. <span class="synced" id="synced"><span class="pip"></span><span id="syncedTxt">en vivo</span></span></p>
+  </div>
+
+  <div class="lock" id="lock">
+    <h3>🔒 Tus números</h3>
+    <p>Esta parte es privada: los montos van cifrados y solo se abren con la contraseña.</p>
+    <form id="lockForm"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn amber" type="submit">Abrir</button></form>
+    <div class="err" id="pwErr"></div>
+  </div>
+
+  <div class="lockedonly">
+    <div class="paysum sumc" id="sum"></div>
+    <div class="alert" id="alerta"></div>
+    <div class="info" id="hoy"></div>
+
+    <div class="section-title">Por pagar</div>
+    <div class="pays" id="gPend"></div>
+    <div class="totline"><span>Falta pagar</span><b id="gPendT"></b></div>
+
+    <div class="section-title">Por cobrar</div>
+    <div class="pays" id="iPend"></div>
+    <div class="totline"><span>Falta que te entre</span><b id="iPendT"></b></div>
+
+    <div class="section-title">Ojo · no está en tu hoja</div>
+    <div class="pays fuera" id="fuera"></div>
+    <div class="totline"><span>Suma (al tipo de hoy)</span><b id="fueraT"></b></div>
+    <div class="info" id="deposito" style="margin-top:10px"></div>
+
+    <details class="old" id="doneBox"><summary id="doneSum">Ya pagado y ya llegó</summary><div class="pays" id="done" style="margin-top:10px"></div></details>
+  </div>
+
+  <div class="section-title">En el viaje · lo que van gastando (lo ven los dos)</div>
+  <div class="totalcard">
+    <div class="lbl">Gastos anotados · Toronto</div>
+    <div class="big"><span id="tCAD">0</span><span class="cur">CAD</span></div>
+    <div class="conv">
+      <div class="c"><div class="v glacier" id="tUSD">$0</div><div class="k">≈ dólares</div></div>
+      <div class="c"><div class="v amber" id="tCRC">₡0</div><div class="k">≈ colones</div></div>
+      <div class="c"><div class="v" id="tPP">0 CAD</div><div class="k">por persona (÷2)</div></div>
+    </div>
+  </div>
+  <div class="addbar" style="margin-top:12px">
+    <div class="f concept"><label>Concepto</label><input id="aConcept" placeholder="ej. Kinton Ramen" autocomplete="off"></div>
+    <div class="f"><label>Categoría</label><select id="aCat"></select></div>
+    <div class="f amt"><label>Monto CAD</label><input id="aAmt" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+    <button class="btn amber" id="addBtn">+ Agregar</button>
+  </div>
+  <div id="list"><div class="empty">Cargando…</div></div>
+  <details class="old" id="oldBox" style="display:none"><summary id="oldSum"></summary><div id="oldList" style="margin-top:10px"></div></details>
+  <details class="old"><summary>Tipo de cambio</summary>
+    <div class="rates" style="margin:10px 0 0">
+      <div class="f"><label>1 CAD = ? USD</label><input id="rUSD" type="number" step="0.0001" inputmode="decimal"></div>
+      <div class="f"><label>1 CAD = ? CRC (colones)</label><input id="rCRC" type="number" step="0.01" inputmode="decimal"></div>
+      <button class="btn ghost" id="refreshRates" style="height:38px">↻ Tipo real</button>
+      <div class="note" id="rateNote">Tipo de cambio en vivo. Editable a mano; se comparte entre los dos.</div>
+    </div>
+  </details>
+</div>
+
+<script src="cloud.js"></script>
+<script>
+const SEALED = {"s":"zbl3tGvwGwAfBANjbCo4Uw==","i":"ScYFfpnMuNodz+jw","c":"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","n":250000};
+const CATS = ['Vuelos','Hotel','Auto','Comida','Actividades','Shopping','Otros'];
+const CAT_IC = {'Vuelos':'✈️','Hotel':'🏨','Auto':'🚗','Comida':'🍽️','Actividades':'🎿','Shopping':'🛍️','Otros':'💳'};
+const CAT_COL = {'Vuelos':'#5FD0D6','Hotel':'#93A7EC','Auto':'#E3C56A','Comida':'#F5A623','Actividades':'#82C08A','Shopping':'#EC8C76','Otros':'#C58CEC'};
+const RATES_API = 'https://open.er-api.com/v6/latest/CAD';
+const KEYSTORE = 'jm-plata-k';
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n||0).toLocaleString('en-US');
+const crc = n => '₡' + fmt(n);
+function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+
+let D = null, costs = [], rates = { usd:0.70, crc:311 }, paid = {}, paidEdit = 0;
+const PIVOT = '2026-11-01';
+const isOld = c => (c.created_at||'') < PIVOT;
+
+/* ── candado: los montos van cifrados (AES-GCM, clave PBKDF2 de la contraseña) ── */
+async function keyFromPw(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(SEALED.s), iterations:SEALED.n, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+}
+async function openWith(key){
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(SEALED.i)}, key, b64(SEALED.c));
+  D = JSON.parse(new TextDecoder().decode(plain));
+  document.body.classList.add('unlocked'); renderMine();
+}
+async function tryStored(){
+  try{ const raw = localStorage.getItem(KEYSTORE); if(!raw) return;
+    const key = await crypto.subtle.importKey('raw', b64(raw), 'AES-GCM', true, ['decrypt']); await openWith(key);
+  }catch(e){ try{localStorage.removeItem(KEYSTORE);}catch(_){} }
+}
+$('lockForm').addEventListener('submit', async e=>{ e.preventDefault(); $('pwErr').textContent='';
+  try{ const key = await keyFromPw($('pw').value); await openWith(key);
+    try{ const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key)); localStorage.setItem(KEYSTORE, btoa(String.fromCharCode(...raw))); }catch(_){}
+  }catch(err){ $('pwErr').textContent='Contraseña incorrecta'; }
+});
+
+/* ── tus números ── */
+const isOn = (k, base) => (k in paid) ? !!paid[k] : !!base;
+function payRow(x, kind){
+  const k = (kind==='i'?'i:':'g:') + x.id, on = isOn(k, kind==='i'?x.llego:x.pagado);
+  const when = on ? (typeof paid[k]==='string' ? (kind==='i'?'Llegó el ':'Pagado el ')+paid[k] : (kind==='i'?'Ya llegó':'Ya pagado')) : (x.when||'');
+  const btn = `<button class="ck${on?' on':''}" data-k="${k}">${on?(kind==='i'?'✓ Llegó':'✓ Pagado'):(kind==='i'?'Marcar que llegó':'Marcar pagado')}</button>`;
+  return `<div class="pay ${kind==='i'?'inc ':''}${on?'done':(kind==='g'&&x.due&&new Date(x.due+'T00:00')-Date.now()<7*864e5?'hot':'soon')}"><div class="ic">${x.ic}</div><div><div class="nm">${esc(x.n)}</div>${when?`<div class="wh">${esc(when)}</div>`:''}${x.nota&&!on?`<div class="how">${esc(x.nota)}</div>`:''}</div><div class="rt"><div class="am">${crc(x.v)}</div>${btn}</div></div>`;
+}
+function renderMine(){
+  if(!D) return;
+  $('periodo').textContent = D.periodo;
+  const I = D.ingresos, G = D.gastos.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const iOn = x => isOn('i:'+x.id, x.llego), gOn = x => isOn('g:'+x.id, x.pagado);
+  const sum = (a,f) => a.filter(f).reduce((s,x)=>s+x.v,0);
+  const inT = sum(I,()=>1), inP = sum(I,x=>!iOn(x)), outT = sum(G,()=>1), outP = sum(G,x=>!gOn(x));
+  const fueraCAD = D.fuera.reduce((s,x)=>s+x.cad,0), fueraCRC = fueraCAD*rates.crc;
+  const net = inT-outT, after = net-fueraCRC;
+  $('sum').innerHTML = `
+    <div class="k"><div class="t">Falta que te entre</div><div class="v amber">${crc(inP)}</div><div class="s">de ${crc(inT)} · ya llegó ${crc(inT-inP)}</div></div>
+    <div class="k"><div class="t">Falta pagar</div><div class="v bad">${crc(outP)}</div><div class="s">de ${crc(outT)} · ya pagado ${crc(outT-outP)}</div></div>
+    <div class="k"><div class="t">Al final te sobran</div><div class="v good">${crc(after)}</div><div class="s">${crc(net)} según tu hoja, menos ${crc(fueraCRC)} que no está en ella</div></div>`;
+  $('alerta').innerHTML = '⚠ ' + esc(D.alerta);
+  $('hoy').innerHTML = `💵 ${esc(D.hoy)} · 💳 ${esc(D.tarjeta)}`;
+  $('gPend').innerHTML = G.filter(x=>!gOn(x)).map(x=>payRow(x,'g')).join('') || '<div class="empty">Todo pagado 🎉</div>';
+  $('gPendT').textContent = crc(outP);
+  $('iPend').innerHTML = I.filter(x=>!iOn(x)).map(x=>payRow(x,'i')).join('') || '<div class="empty">Ya te llegó todo 🎉</div>';
+  $('iPendT').textContent = crc(inP);
+  $('fuera').innerHTML = D.fuera.map(x=>`<div class="pay"><div class="ic">${x.ic}</div><div><div class="nm">${esc(x.n)}</div><div class="how">${esc(x.nota)}</div></div><div class="rt"><div class="am">C$${fmt(x.cad)}<small>≈ ${crc(x.cad*rates.crc)}</small></div></div></div>`).join('');
+  $('fueraT').textContent = `C$${fmt(fueraCAD)} ≈ ${crc(fueraCRC)}`;
+  $('deposito').innerHTML = '🔒 ' + esc(D.deposito);
+  const done = [...G.filter(gOn).map(x=>payRow(x,'g')), ...I.filter(iOn).map(x=>payRow(x,'i'))];
+  $('done').innerHTML = done.join(''); $('doneSum').textContent = `Ya pagado y ya llegó · ${done.length}`;
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('.ck[data-k]'); if(!b) return;
+  const k=b.dataset.k, base = k.startsWith('i:') ? !!(D.ingresos.find(x=>'i:'+x.id===k)||{}).llego : !!(D.gastos.find(x=>'g:'+x.id===k)||{}).pagado;
+  const now = isOn(k, base);
+  paid[k] = now ? false : new Date().toLocaleDateString('es-CR',{day:'numeric',month:'short'});
+  paidEdit = Date.now(); renderMine(); Cloud.saveSettings({paid}).catch(()=>setSync(false));
+});
+
+/* ── en el viaje (compartido) ── */
+function fillCatSelect(){ $('aCat').innerHTML = CATS.map(c=>`<option value="${c}">${CAT_IC[c]} ${c}</option>`).join(''); }
+function setSync(online){ $('synced').classList.toggle('off', !online); $('syncedTxt').textContent = online?'en vivo':'sin conexión'; }
+async function loadAll(){
+  const res = await Cloud.listCached('trip_costs','select=*&order=created_at.asc','costs');
+  costs = res.rows; setSync(res.online);
+  const s = await Cloud.getSettings();
+  if (s){ rates = { usd:+s.rate_usd, crc:+s.rate_crc }; if(Date.now()-paidEdit>6000) paid = s.paid||{};
+    if(document.activeElement!==$('rUSD')) $('rUSD').value = rates.usd;
+    if(document.activeElement!==$('rCRC')) $('rCRC').value = rates.crc; }
+  renderLog(); renderMine();
+}
+function renderLog(){
+  const all = costs, cur = all.filter(c=>!isOld(c)), old = all.filter(isOld);
+  const total = cur.reduce((s,c)=>s+(+c.amount),0);
+  $('tCAD').textContent = fmt(total); $('tUSD').textContent = '$' + fmt(total*rates.usd);
+  $('tCRC').textContent = crc(total*rates.crc); $('tPP').textContent = fmt(total/2) + ' CAD';
+  const list = $('list');
+  if (!cur.length) list.innerHTML = `<div class="empty">Todavía no anotaron gastos de Toronto. Lo que paguen allá, anótenlo acá.</div>`;
+  else {
+    const groups = {}; cur.forEach(c=>{ (groups[c.cat] ||= []).push(c); });
+    const maxCat = Math.max(...CATS.map(c=>(groups[c]||[]).reduce((s,x)=>s+(+x.amount),0)),1);
+    list.innerHTML = CATS.filter(c=>groups[c]).map(cat=>{ const sub = groups[cat].reduce((s,x)=>s+(+x.amount),0), col = CAT_COL[cat];
+      return `<div class="catrow"><div class="ic">${CAT_IC[cat]}</div><div class="cname">${cat}</div><div class="camt" style="color:${col}">${fmt(sub)} <small style="color:var(--mist-dim);font-size:10px">CAD</small></div></div>
+      <div class="catbar"><i style="width:${sub/maxCat*100}%;background:${col}"></i></div><div class="lines">${groups[cat].map(lineHtml).join('')}</div>`; }).join('');
+  }
+  const ob=$('oldBox');
+  if(old.length){ ob.style.display=''; $('oldSum').textContent=`📦 Del plan Calgary (Plan B) · ${old.length} gastos · C$${fmt(old.reduce((s,c)=>s+(+c.amount),0))} · no suman`;
+    $('oldList').innerHTML=`<div class="lines" style="margin-left:0">${old.map(lineHtml).join('')}</div>`; } else ob.style.display='none';
+}
+function lineHtml(c){ return `<div class="line"><div class="lc">${esc(c.concept)}</div><div class="la">${fmt(+c.amount)} CAD<small>≈₡${fmt((+c.amount)*rates.crc)}</small></div><button class="del" data-id="${c.id}" title="Eliminar">×</button></div>`; }
+async function addCost(){
+  const concept=$('aConcept').value.trim(); const amount=parseFloat($('aAmt').value);
+  if(!concept || !(amount>0)) return;
+  $('aConcept').value=''; $('aAmt').value='';
+  try { const row = await Cloud.insert('trip_costs',{concept,cat:$('aCat').value,amount}); costs.push(row); renderLog(); $('aConcept').focus(); }
+  catch(e){ setSync(false); alert('No se pudo guardar (sin conexión).'); }
+}
+let rateTimer; function saveRate(patch){ clearTimeout(rateTimer); rateTimer=setTimeout(()=>Cloud.saveSettings(patch).catch(()=>setSync(false)),500); }
+$('addBtn').onclick=addCost;
+[$('aConcept'),$('aAmt')].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')addCost();}));
+$('list').addEventListener('click',async e=>{ const b=e.target.closest('.del'); if(!b)return;
+  const id=b.dataset.id; costs=costs.filter(c=>c.id!==id); renderLog();
+  try{ await Cloud.remove('trip_costs',id);}catch(err){setSync(false);loadAll();} });
+$('rUSD').addEventListener('input',()=>{ rates.usd=parseFloat($('rUSD').value)||0; renderLog(); renderMine(); saveRate({rate_usd:rates.usd}); });
+$('rCRC').addEventListener('input',()=>{ rates.crc=parseFloat($('rCRC').value)||0; renderLog(); renderMine(); saveRate({rate_crc:rates.crc}); });
+async function fetchRates(){
+  const note=$('rateNote'); note.textContent='Buscando tipo de cambio real…';
+  try{ const d=await (await fetch(RATES_API,{cache:'no-store'})).json();
+    if(d.result!=='success'||!d.rates?.USD||!d.rates?.CRC) throw 0;
+    rates.usd=+d.rates.USD.toFixed(4); rates.crc=+d.rates.CRC.toFixed(2);
+    $('rUSD').value=rates.usd; $('rCRC').value=rates.crc; renderLog(); renderMine();
+    Cloud.saveSettings({rate_usd:rates.usd,rate_crc:rates.crc}).catch(()=>{});
+    note.innerHTML=`✓ Tipo de cambio real (1 CAD = $${rates.usd} · ₡${fmt(rates.crc)}). Compartido y editable.`;
+  }catch(e){ note.textContent='Sin conexión al tipo de cambio: usando el último guardado.'; }
+}
+$('refreshRates').onclick=fetchRates;
+fillCatSelect(); tryStored();
+loadAll().then(fetchRates);
+setInterval(()=>{ if(!document.hidden) loadAll(); }, 5000);
+window.addEventListener('focus', loadAll);
+</script>
+<nav class="tabbar">
+  <a href="toronto.html"><span class="ic">🍁</span><span>Toronto</span></a>
+  <a class="on" href="plata.html"><span class="ic">💰</span><span>Plata</span></a>
+  <a href="inventario.html"><span class="ic">🎒</span><span>Inventario</span></a>
+  <a href="viaje.html"><span class="ic">🎞️</span><span>Show</span></a>
+</nav>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ Planner del viaje de invierno **24 Dic 2026 – 2 Ene 2027**: base en Toronto co
 
 `calgary.html` (ruta Calgary, Plan B) está **escondido**: no aparece en el menú. `/` sirve `toronto.html` (rewrite, sin redirect).
 
-- **`ahorro.html` — Ahorro** · cobrables vs pagables del 15 nov al 15 dic, con el viaje adentro: ¿alcanza o hay que generar más? Los ingresos y gastos personales NO están en el código: se cargan con un link personal (`#p=…`) y viven en localStorage del dispositivo.
+- **`plata.html` — Plata** · una sola página: lo que falta que entre, lo que falta pagar (15 nov – 15 dic) y lo que sobra, más lo que van gastando en el viaje. Los montos personales van **cifrados** en la página (AES-GCM con clave PBKDF2 de la contraseña) y solo se abren con ella; "pagado / llegó" se comparte en Supabase `trip_settings.paid` (`g:` gastos, `i:` ingresos). `ahorro.html` y `costos.html` redirigen acá.
 
 Sitio estático, sin build ni dependencias de servidor. Secciones:
 
@@ -12,7 +12,6 @@ Sitio estático, sin build ni dependencias de servidor. Secciones:
 - **`calgary.html` — Plan B (Rockies, escondido)** · itinerario de 7 días (base doble: Calgary + Canmore), rutas que siguen calles reales (geometría OSRM horneada en `routes.js`), marcadores y galerías de fotos reales (`photos.js`) por cada punto.
 - **`viaje.html` — Presentación** · el viaje como presentación: portada con la línea de los 10 días, un slide por día con paradas que cambian la foto, qué incluye y cuenta regresiva. Flechas, swipe o `viaje.html#5` para ir a un slide. Usa `toronto-data.js`.
 - **`inventario.html` — Inventario** · lista de empaque de invierno; marcar empacado, agregar ítems, marcar "comprado allá". Se guarda en el navegador (localStorage).
-- **`costos.html` — Costos** · **Qué pagar primero** (`PAYMENTS` en `toronto-data.js`, en orden de fecha; "marcar pagado" se comparte en Supabase `trip_settings.paid`), presupuesto del plan (`COSTS`) y gastos anotados (`trip_costs`, compartidos). Los gastos anteriores al 1 nov 2026 son del plan Calgary: se muestran plegados y no suman.
 
 Archivos compartidos: `style.css` (sistema de diseño + nav) y `store.js` (helpers de localStorage).
 

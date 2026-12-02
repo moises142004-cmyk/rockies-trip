@@ -425,7 +425,7 @@ function renderInc(){
       <h3>Lo que cuesta, para los dos</h3>
       ${COSTS.map(([ic,n,,v])=>`<div class="brow${/Auto/.test(n)?' car':''}"><span class="bn">${ic} ${esc(n)}</span><span class="bv">$${v.toLocaleString('en-US')}</span><span class="bb"><i style="width:${v/max*100}%"></i></span></div>`).join('')}
       <div class="tot"><div class="big">$${tot.toLocaleString('en-US')} CAD</div><div class="sm" id="totConv">Sin contar vuelos (ya pagados), shopping ni regalos.</div></div>
-      <a class="ahorro" href="ahorro.html">Ver cómo se paga en Ahorro</a>
+      <a class="ahorro" href="plata.html">Ver la plata</a>
     </div>`;
   fetch('https://open.er-api.com/v6/latest/CAD').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.USD&&d.rates.CRC)
     document.getElementById('totConv').textContent=`Unos US$${Math.round(tot*d.rates.USD).toLocaleString('en-US')} o ₡${Math.round(tot*d.rates.CRC).toLocaleString('es-CR')}. Sin contar vuelos (ya pagados), shopping ni regalos.`;}).catch(()=>{});
