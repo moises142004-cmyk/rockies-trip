@@ -56,7 +56,7 @@ function renderTrail(){
     const skm=ROUTE_SITEKM[di]||[];
     let sitesHtml=day.sites.map((s,si)=>{
       const k=skm[si];const kmTag=(k!=null)?`<span class="s-km">${k} km</span>`:'';
-      return `<div class="site" data-di="${di}" data-si="${si}"><div class="s-time">${s.t}</div><div class="s-ico">${s.ic}</div><div class="s-name">${s.name}${s.p?`<span class="s-p">💵 ${s.p}</span>`:''}</div>${kmTag}</div>`;
+      return `<div class="site${s.key?' key':''}" data-di="${di}" data-si="${si}"><div class="s-time">${s.t}</div><div class="s-ico">${s.ic}</div><div class="s-name">${s.name}${s.p?`<span class="s-p">💵 ${s.p}</span>`:''}</div>${kmTag}</div>`;
     }).join('');
     if(ROUTE_RETURNKM[di]!=null) sitesHtml+=`<div class="site ret"><div class="s-time"></div><div class="s-ico">🛏</div><div class="s-name">Vuelta al hospedaje</div><span class="s-km">${ROUTE_RETURNKM[di]} km</span></div>`;
     el.innerHTML=`<div class="day-row"><div class="seal">${day.n}</div><div class="day-meta">
