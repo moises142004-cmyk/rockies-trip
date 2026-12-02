@@ -110,13 +110,13 @@ const PAYMENTS=[
  {id:"auto",ic:"🚗",n:"Auto Final Rentals · reserva + cobertura total",cad:408.40,due:"2026-12-02",when:"Pagado 2 dic · Toyota Camry o similar · 27 → 31 dic, 11 AM",how:"",kind:"paid"},
  {id:"automostrador",ic:"🚗",n:"Auto · en el mostrador",cad:172,due:"2026-12-27",when:"27 dic, 11 AM · al recogerlo (shuttle gratis desde Pearson)",how:"Recargo de menor de 25 C$92 + fuera de horario C$80 (es domingo). Con tarjeta de crédito a tu nombre, y además retienen un depósito de C$350 que liberan al devolverlo: tené cupo libre.",kind:"counter"},
  {id:"niagara",ic:"🦋",n:"Butterfly Conservatory + Clifton Hill Fun Pass",cad:135,due:"2026-12-29",when:"29 dic · en la puerta",how:"Se paga ahí: en invierno no se agota.",kind:"counter"},
- {id:"viaje",ic:"🍽️",n:"En el viaje: comida, UP Express / TTC, gasolina y parqueos",cad:1634,due:"2026-12-24",when:"24 dic – 2 ene",how:"Se paga día a día (comida ~C$1.359, transporte ~C$150, gasolina y parqueos ~C$125). Los Raptors (~C$200–350, opcional) no están sumados. Anotá abajo lo que van gastando.",kind:"trip"}
+ {id:"viaje",ic:"🍽️",n:"En el viaje: comida, UP Express / TTC, gasolina y parqueos",cad:1674,due:"2026-12-24",when:"24 dic – 2 ene",how:"Se paga día a día. Comida ~C$1.359 (~₡423 mil): 6 comidas lindas ~C$710, 10 baratas ~C$360 y ~C$290 de súper para desayunar en el Airbnb, comidas sueltas y antojos. Tu tope son ₡350 mil; lo que pase de eso (hasta ~₡500 mil) lo pone Jime. Transporte ~C$190, gasolina y parqueos ~C$125. Los Raptors (NBA, vie 1 ene, ~C$200–350 los dos) son opcionales y no están sumados. Anotá abajo lo que van gastando.",kind:"trip"},
 ];
 
 /* Presupuesto para 2, en CAD (alineado con la página de Ahorro) */
 const COSTS=[
  ["🛏","Hospedaje · Airbnb de Isaac (Leslieville) 9 noches","₡560.620 · se cobra el 11 dic a tu Mastercard (lo cubrís con el bono)",1754],
- ["🍽️","Comida","~₡430.000 para los dos · wagyu steak en Maxime's ~$150 + almuerzo Katsugyu ~$115 + Korean BBQ AYCE ~$115 + 3 cenas lindas ~$330 + burgers y sándwiches virales + barato el resto",1359],
+ ["🍽️","Comida","~₡423 mil para los dos: 6 comidas lindas ~C$710 (wagyu en Maxime's $150, Katsugyu $115, Korean BBQ $115, Kinka $115, Amsterdam $110, Pai $105) + 10 baratas ~C$360 + súper y antojos ~C$290. Tu tope: ₡350 mil; lo que pase (hasta ~₡500 mil) lo pone Jime",1359],
  ["🎟️","Actividades","CityPASS x2 US$222.20, ya pagada (CN Tower, acuario, zoo, Casa Loma y AGO) · Wonderland $100 · Niagara $135 · trineo ~$20",573],
  ["🚗","Auto Final Rentals 4 días · 27 → 31 dic","Toyota Camry o similar con cobertura total: C$408.40 ya pagados + C$172 en el mostrador (menor de 25 + fuera de horario) = C$580.40. Depósito de C$350 retenido que se libera. Gasolina ~$45 + parqueos ~$80",705],
  ["🚆","UP Express, TTC y Uber","UP Express al aeropuerto ida y vuelta, Uber con las maletas entre Union y el Airbnb (~$40), UP Express a Pearson el 27 y el 31 con el shuttle gratis de la rentadora, y tranvía y metro el resto",190],
