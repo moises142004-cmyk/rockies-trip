@@ -10,6 +10,8 @@ function gmaps(lat,lng){return `https://www.google.com/maps/search/?api=1&query=
 function gsv(lat,lng){return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`;}
 /* request the right size: Google photos (=wW-hH) or Wikimedia (?width=) */
 function sizeImg(u,w,h){if(/^img\/[^/]+\.jpg$/.test(u))return w<=420?u.replace('img/','img/t/'):w<=860?u.replace('img/','img/m/'):u;return u.includes('googleusercontent.com/')?u.replace(/=w\d+-h\d+[^"']*$/,'')+'=w'+w+'-h'+h+'-k-no':u.replace(/width=\d+/,'width='+w);}
+/* a price line gets 💵 unless it already starts with its own icon (🚶 walk time, ⭐ rating…) */
+function money(p){return /^\p{Extended_Pictographic}/u.test(p)?p:'💵 '+p;}
 function photosFor(pk){return (pk&&PHOTOS[pk]&&PHOTOS[pk].photos)?PHOTOS[pk].photos:[];}
 const totalKm=Object.values(ROUTE_KM).reduce((a,b)=>a+b,0);
 
@@ -90,7 +92,7 @@ function buildPanels(){
     block.innerHTML=`<h3>${title} <span class="cnt">${list.length}</span></h3>`+
       list.map(sp=>{const ph=photosFor(sp.pk)[0];
         const ic=ph?`<img loading="lazy" decoding="async" src="${sizeImg(ph.url,120,120)}" alt="" onerror="this.parentNode.textContent='${sp.ic}'">`:sp.ic;
-        const meta=[sp.hot?`<span class="thot">🔥 ${sp.hot}</span>`:'',sp.p?`💵 ${sp.p}`:'',CFG.spotGroups&&sp.city!=='Toronto'?sp.city:''].filter(Boolean).join(' · ');
+        const meta=[sp.hot?`<span class="thot">🔥 ${sp.hot}</span>`:'',sp.p?money(sp.p):'',CFG.spotGroups&&sp.city!=='Toronto'?sp.city:''].filter(Boolean).join(' · ');
         return `<div class="tspot" data-id="${sp.id}" style="--cc:${FCCOL[sp.cat]}"><div class="tic">${ic}</div><div><div class="tn">${sp.name}</div><div class="tc">${meta||FCLBL[sp.cat]}</div><div class="tnote">${sp.note}</div></div></div>`;}).join('');
     tWrap.appendChild(block);
   });
@@ -240,7 +242,7 @@ async function runOffline(urls){
   await Promise.all(Array.from({length:6},next));finish(f);
 }
 function applyVisibility(){
-  eachMarker(m=>{let show=(activeFilter==='all'||m._fc===activeFilter||(activeFilter==='hot'&&m._hot));if(m._kind==='site'&&openDay!==null)show=show&&(m._di===openDay);show?m.addTo(map):map.removeLayer(m);});
+  eachMarker(m=>{let show=(activeFilter==='all'||m._fc===activeFilter||(m._grp&&m._grp===activeFilter)||(activeFilter==='hot'&&m._hot));if(m._kind==='site'&&openDay!==null)show=show&&(m._di===openDay);show?m.addTo(map):map.removeLayer(m);});
   Object.entries(dayLines).forEach(([k,arr])=>arr.forEach(l=>{const glow=l.options.className==='route-glow';let op;if(openDay===null)op=glow?.16:.85;else op=(+k===openDay)?(glow?.32:1):(glow?.03:.08);l.setStyle({opacity:op});}));
 }
 function fitAll(animate=true){
@@ -288,8 +290,8 @@ function initMap(){
   SPOTS.forEach(sp=>{const c=FCCOL[sp.cat]||'#93A4BC';sp.c=c;
     const icon=L.divIcon({html:`<div class="mk spot" style="--c:${c}">${sp.ic}</div>`,className:'',iconSize:[28,28],iconAnchor:[14,14]});
     const m=L.marker([sp.lat,sp.lng],{icon,riseOnHover:true}).addTo(map);
-    m._fc=sp.cat;m._di=null;m._kind='spot';m._sp=sp;m._hot=!!sp.hot;
-    m.bindPopup(popHtml({pc:c,cat:FCLBL[sp.cat]||sp.cat,name:sp.name,ic:sp.ic,pk:sp.pk,metaLine:`✦ ${sp.city}${sp.p?` &nbsp;·&nbsp; 💵 ${sp.p}`:''}`,note:sp.note,badge:sp.hot?`🔥 ${sp.hot}`:`Tesoro · ${sp.city}`,lat:sp.lat,lng:sp.lng,ig:sp.ig}),{className:'t-pop',maxWidth:272,minWidth:272,autoPanPadding:[40,90]});
+    m._fc=sp.cat;m._grp=sp.grp;m._di=null;m._kind='spot';m._sp=sp;m._hot=!!sp.hot;
+    m.bindPopup(popHtml({pc:c,cat:FCLBL[sp.cat]||sp.cat,name:sp.name,ic:sp.ic,pk:sp.pk,metaLine:`✦ ${sp.city}${sp.p?` &nbsp;·&nbsp; ${money(sp.p)}`:''}`,note:sp.note,badge:sp.hot?`🔥 ${sp.hot}`:`Tesoro · ${sp.city}`,lat:sp.lat,lng:sp.lng,ig:sp.ig}),{className:'t-pop',maxWidth:272,minWidth:272,autoPanPadding:[40,90]});
     sp._m=m;spotMarkers.push(m);
   });
   LODGING.forEach(lg=>{
