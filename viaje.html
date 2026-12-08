@@ -289,7 +289,7 @@ const CAR_FROM=TRIP.findIndex(isCar), CAR_TO=TRIP.length-1-[...TRIP].reverse().f
 /* parada que se abre primero en cada día, y foto de la portada para ese día [pk, índice] */
 const HERO=['nps','torontozoo','eatoncentre','wonderland','conservatory','niagara','casaloma','nyefireworks','cntower','stlawrence'];
 const COVER_PICK=[['nps',0],['torontozoo',0],['eatoncentre',0],['wonderland',0],['conservatory',0],['niagara',0],['casaloma',0],['nyefireworks',0],['cntower',0],['stlawrence',1]];
-const SHORT=['Llegada y Nochebuena','Navidad en el zoo','Boxing Day','Wonderland','Trineo y Boxing Week','Niagara Falls','Casa Loma y wagyu','Año Nuevo','CN Tower y acuario','Último thrift y vuelo'];
+const SHORT=['Llegada y Nochebuena','Navidad en el zoo','Boxing Day','Wonderland','Arte, Boxing Week y trineo','Niagara Falls','ROM y wagyu','Año Nuevo','Acuario y Raptors','Último thrift y vuelo'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const srcset=p=>p.m?`${p.m} 860w, ${p.url} 1440w`:'';
 const thumbOf=p=>p&&(p.thumb||p.url);
@@ -410,9 +410,9 @@ function renderInc(){
       <h2>Qué incluye</h2>
       <ul class="inclist">
         <li>${th('yyz',0,'✈️')}<span>Vuelos comprados: Porter de ida el 23 en la noche y Air Transat de vuelta el 2 de enero.</span></li>
-        <li>${th('airbnb',0,'🛏')}<span>Nueve noches en un Airbnb en Leslieville, con cocina, lavadora y el tranvía al centro a la vuelta.</span></li>
+        <li>${th('airbnb',0,'🛏')}<span>Nueve noches en un depa entero en Fort York, entre el fuerte y el lago: cocina, lavadora, terraza y la CN Tower a 25 min a pie.</span></li>
         <li><span class="ith red">🚗</span><span>Auto del 27 al 31 de diciembre para Wonderland, el trineo, Niagara y el día de shopping.</span></li>
-        <li>${th('cntower',0,'🎟️')}<span>CityPASS: CN Tower, acuario, zoo, Casa Loma y el museo de dinosaurios.</span></li>
+        <li>${th('cntower',0,'🎟️')}<span>CityPASS: CN Tower al atardecer, acuario, zoo, el AGO y el museo de dinosaurios.</span></li>
         <li>${th('niagara',0,'🌊')}<span>Niagara: cataratas, mariposas, Clifton Hill y fuegos sobre el agua.</span></li>
         <li>${th('wonderland',0,'🎢')}<span>Canada's Wonderland vestido de invierno, con millones de luces.</span></li>
         <li>${th('conservatory',0,'🛷')}<span>Trineo en Centennial Park y el invernadero tropical.</span></li>

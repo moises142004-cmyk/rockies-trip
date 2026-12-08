@@ -3,12 +3,16 @@
    Lugares: Wikimedia Commons (autor y licencia en credit). Comida: Unsplash, fotos de referencia del plato. */
 window.PHOTOS = {
  "airbnb":{photos:[
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/931c499b-c5a1-4e9f-9913-f30d620b3e47.jpeg?im_w=960",caption:"La sala"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/8ee22288-0ff9-4c1b-aa97-f026dc989a52.jpeg?im_w=960",caption:"Sala con TV"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/cbc0088a-a3d7-443d-969c-2c3d3c22cdc7.jpeg?im_w=960",caption:"Cocina con isla"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/a381b908-7594-4abe-9103-87cef3193db6.jpeg?im_w=960",caption:"Cocina completa"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/764b1d4f-1cca-4316-9546-a219e6c81540.jpeg?im_w=960",caption:"La suite"},
-  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1055878170986807504/original/6b6403c2-e2f9-4d3d-9739-b21ce9bfbea7.jpeg?im_w=960",caption:"La suite"}
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/88ed2cd4-568b-43a8-b3ef-7c97c0029964.png?im_w=960",caption:"La sala"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/7f5f594e-b8f6-4ea0-9b69-ed94c6a32987.png?im_w=960",caption:"La cocina"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/af3eb0d9-3682-4c9f-b78d-176368cc90cd.jpeg?im_w=960",caption:"La terraza con jardín"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/0601a972-3a37-4ed7-ad5d-a27e038e8db1.png?im_w=960",caption:"El cuarto"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/8e2958bf-96c6-4fe9-ac4e-46068864aadc.png?im_w=960",caption:"Estudio con cama Murphy"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/e5f0f3cd-e5e5-4be7-ab15-27cdbbcd5798.png?im_w=960",caption:"Chimenea y TV"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/f75ca961-dfd5-4e59-9cad-5b3c4e1c9035.png?im_w=960",caption:"Cocina y sala"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/327815fd-effd-47a2-88c9-bd0f62a31a8a.png?im_w=960",caption:"El baño"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/9a94e6c8-fc2c-41fd-8042-506aad3c9636.png?im_w=960",caption:"Lavadora y secadora"},
+  {url:"https://a0.muscache.com/im/pictures/hosting/Hosting-1678874488020539606/original/514ccb46-effc-49e7-91df-eb5c0bb2c1bf.png?im_w=960",caption:"El estudio"}
  ]},
  "yyz":{photos:[
   {url:"img/w-interior-of-toronto-pearson-international-airport.jpg",m:"img/m/w-interior-of-toronto-pearson-international-airport.jpg",thumb:"img/t/w-interior-of-toronto-pearson-international-airport.jpg",caption:"Terminal 1 de Pearson",credit:"Foto: Daniel Case · CC BY-SA 3.0"},
