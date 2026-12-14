@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png">
 <link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="app.css">
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -88,7 +89,7 @@
       <div class="stat"><div class="n" id="kmStat">—</div><div class="l">Km ruta</div></div>
       <div class="stat"><div class="n">−5°</div><div class="l">Prom.</div></div>
     </div>
-    <div class="legline">Base fija en <b>Toronto</b> (9 noches) con <b>4 días de auto</b> (27–31 dic): Wonderland, trineo en Centennial Park, <b>Niagara Falls</b> y el día de shopping. Zoo, acuario, CN Tower, AGO, ROM, rutas hype y vintage, wagyu steak, Korean BBQ y Año Nuevo en el lago. Lo que está pegando en TikTok e IG, con el filtro <b>🔥 Viral ahora</b>. Lo que falta pagar, en <a href="plata.html" style="color:var(--glacier)">💰 Plata</a>.</div>
+    <div class="legline">Base fija en <b>Toronto</b> (9 noches) con <b>4 días de auto</b> (27–31 dic): Wonderland, trineo en Centennial Park, <b>Niagara Falls</b> y el día de shopping. Zoo, acuario, CN Tower, AGO, ROM, rutas hype y vintage, wagyu steak y Año Nuevo en el lago. Plan ahorro desde el 14 dic: desayunos y 3 cenas en casa. Lo que está pegando en TikTok e IG, con el filtro <b>🔥 Viral ahora</b>. Lo que falta pagar, en <a href="plata.html" style="color:var(--glacier)">💰 Plata</a>.</div>
   </div>
   <div class="scroll" id="scroll">
     <div class="trail" id="trail"></div>
@@ -106,6 +107,7 @@
 <script src="toronto-routes.js"></script>
 <script src="toronto-photos.js"></script>
 <script src="toronto-data.js"></script>
+<script src="toronto-info.js"></script>
 <script>
 /* ===== DATA ===== */
 const PHOTOS = window.PHOTOS || {};
@@ -116,44 +118,14 @@ const ROUTE_RETURNKM = window.ROUTE_RETURNKM || {};
 
 const RATES={usd:0.7057,crc:319.6}; /* CAD → USD / CRC; se actualiza en vivo al abrir */
 const fmtN=n=>Math.round(n).toLocaleString('en-US');
+const TODO_HTML=(window.TODO||[]).map(x=>`<div class="tdo${x.hot?' hot':''}"><b>${x.t}</b><span>${x.s}</span></div>`).join('');
 const BAL_HTML=`
-<div class="lead"><b>El viaje real</b>: vuelos comprados ✅, base fija en Toronto y 4 días de auto seguidos (dom 27 → jue 31) para Wonderland, Centennial Park, Niagara y el día de shopping. Sin snow tubing y sin patinaje.</div>
+<div class="lead"><b>El viaje real</b>: vuelos comprados ✅, base fija en Toronto y 4 días de auto seguidos (dom 27 → jue 31). Desde el 14 dic va con el <b>plan ahorro</b>: desayunos y 3 cenas en casa, UP Express tocando tarjeta y sin extras pagados en Niagara.</div>
 <div class="cblock"><h4>💰 Presupuesto para 2</h4><div id="budget" class="budget"></div>
 <div class="cnote">Tu parte, con lo que te entra y lo que falta pagar, está en <a href="plata.html" style="color:var(--glacier)">💰 Plata</a>. La comida incluye impuesto (13%) y propina (~15%). No incluye el shopping ni los regalos.</div></div>
-<div class="cblock"><h4>✈️ Vuelos · ✅ comprados (Kiwi, tarifa Saver)</h4><div class="cnote">
-<b>Ida:</b> Porter <b>PD790</b> · SJO mié 23 dic 11:55 PM → YYZ jue 24 dic 6:10 AM.<br>
-<b>Vuelta:</b> Air Transat <b>TS112</b> · YYZ sáb 2 ene 7:20 PM → SJO 11:50 PM.<br>
-Tarifa Saver: <b>no se puede cambiar</b>. En Porter hacés el check-in directo con la aerolínea. Para Air Transat, Kiwi pide los datos de pasajeros 24 h antes.</div></div>
-<div class="cblock"><h4>🚗 Auto · Final Rentals ✅ reservado</h4><div class="cnote"><b>Dónde:</b> en su oficina, <b>996 Westport Crescent, unidad 2B, Mississauga</b> (mostrador de Peel Car Rental – Final Rentals). <b>No es en la terminal.</b><br><b>Recogida · dom 27 dic, 11 AM:</b> tranvía 509 o Uber a Union → UP Express a Pearson <b>Terminal 1</b> → llamá al <b>+1 647-298-3251</b> y deciles en qué puerta están → su <b>shuttle gratis</b> te lleva a la oficina (~10 min). Confirmalo el sáb 26: el domingo están fuera de horario.<br><b>Devolución · jue 31 dic, 11 AM:</b> en la <b>misma oficina</b>, con la gasolina como te lo dieron. Su shuttle te deja en la Terminal 1 → UP Express a Union.<br><b>Plata:</b> C$408.40 ya pagados (reserva + cobertura total) · <b>C$172</b> en el mostrador (menor de 25 + fuera de horario) · <b>C$350</b> de depósito retenido que liberan.<br><b>Llevá:</b> licencia física (con 2+ años), pasaporte y tarjeta de crédito a tu nombre. No hace falta el permiso internacional.<br><b>Parqueo de noche (27–30):</b> el depa no tiene. Green P <b>Fleet &amp; Strachan (271)</b>, 800 Fleet St, ~4 min a pie: máx. $15 por 12 h, abierto 24 h (~C$85 las 4 noches). Plan B: Green P <b>Bentway (266)</b>, enfrente bajo la Gardiner, máx. $12 por cada 6 h.<br><b>Plan B:</b> Uber directo del Airbnb a la oficina (~25 min, ~C$50).</div></div>
-<div class="cblock"><h4>🏠 Barrio Fort York · el Airbnb</h4><div class="cnote">Todo esto está en el mapa con el filtro <b>🏠 Barrio Fort York</b>. Depa entero de 1 cuarto + estudio en Fort York Blvd, entre el fuerte y el lago (✅ pagado, ₡502 mil). Llegada autónoma: las instrucciones llegan el 22 dic. <b>Registro del edificio obligatorio 48 h antes.</b> Llegada temprano (desde las 2 PM) y salida tarde a $30 por hora, pidiéndolas con un día de anticipación. Sin zapatos adentro, prohibido fumar (multa de $500), sin visitas y silencio desde las 10 PM (11 PM el finde).<br><b>Parqueo:</b> Green P Fleet &amp; Strachan (271, máx. $15 por 12 h, ~4 min) para la noche; Green P Bentway (266, enfrente, máx. $12 por cada 6 h) si está lleno.<br><b>Súper:</b> Loblaws Lakeshore (15A Bathurst, <b>8 min a pie</b>), el súper grande de la zona, con el LCBO al lado. Farm Boy en 29 Bathurst (9 min) para comida lista y Navs Grocery a la vuelta (3 min) para básicos. Little Basket en Queens Quay abre 24 horas.<br><b>Ojo con los feriados:</b> el <b>24</b> los súper y el LCBO cierran temprano y el <b>25</b> y el <b>1 de enero</b> está casi todo cerrado. Hacé la compra grande el 24 después del check-in y otra el 31 para el 1.<br><b>Comer a pie:</b> Parisco Cafe (2 min), The Morning After para brunch (10 min), The Old York Tavern (8 min), el food hall de Wellington Market en The Well (13 min) y Siempre (18 min). Maxime's (cena del 30) queda a ~13 min.<br><b>Planes cerca:</b> Holiday Hills en STACKT (8 min), Fort York y The Bentway, King West, y el waterfront de Queens Quay. CN Tower y Ripley's a ~25 min a pie.<br><b>Moverse:</b> tranvía 509 Harbourfront en Fleet St (~5 min a pie) a Union en ~15 min; 511 Bathurst al norte para Queen West y la Línea 2.</div></div>
-<div class="cblock"><h4>🧳 Ojo con el equipaje</h4><div class="cnote">El e-ticket muestra <b>1 artículo personal cada uno</b> (mochila de 13×31×43 cm) y <b>1 maleta documentada de 23 kg</b> a nombre de Moises. <b>No incluye carry-on de cabina.</b> Con el shopping, la maleta de 23 kg es para los dos. Revisá en la app de Kiwi que la maleta aplique también a la vuelta. Si van a comprar mucho, cotizá una segunda maleta para la vuelta antes de viajar: en el aeropuerto sale más cara.</div></div>
-<div class="cblock"><h4>📌 Lo que falta reservar</h4><div class="cnote" style="margin-bottom:8px">Lo que falta pagar, con montos y fechas, está en <a href="plata.html" style="color:var(--glacier)">💰 Plata</a>.</div><div class="todo-list">
-<div class="tdo hot"><b>🏢 Registro del edificio · mandalo ya (máx. 21 dic)</b><span>Por el chat de Airbnb a Caldera Stays: nombre completo de los dos, foto del pasaporte de cada uno, teléfono y correo, y hora de llegada. Piden 48 h antes del 24; mejor no dejarlo para el final.</span></div>
-<div class="tdo hot"><b>⏰ Llegada temprano · pedila antes del 23</b><span>Desde las 2 PM a $30 por hora, sujeto a disponibilidad y con un día de anticipación (no aceptan el mismo día). Preguntales primero a qué hora es la llegada normal.</span></div>
-<div class="tdo"><b>🅿️ Parqueo de noche · 27 → 31 dic</b><span>Sin reserva: Green P Fleet &amp; Strachan (271), 800 Fleet St, máx. $15 por 12 h. Pagás con tarjeta o la app Green P. Ya está en Plata (~C$85).</span></div>
-<div class="tdo"><b>CityPASS ✅ reservada</b><span>Zoo vie 25 (sin reserva) · AGO lun 28 (sin hora) · ROM mié 30 (sin hora) · CN Tower jue 31 a las 4:45 PM · Ripley's vie 1 (sin reserva). Llevá los códigos offline en la app.</span></div>
-<div class="tdo hot"><b>Maxime's · mié 30, 7:30 PM</b><span>OpenTable. Pedí mesa cerca del DJ.</span></div>
-<div class="tdo hot"><b>Kinka Izakaya · lun 28, 7:30 PM</b><span>OpenTable.</span></div>
-<div class="tdo hot"><b>Cena de Año Nuevo · Amsterdam Brewhouse (jue 31, 7 PM)</b><span>OpenTable, ya. Plan B: Pai temprano.</span></div>
-<div class="tdo"><b>Auto ✅ Final Rentals · dom 27 11 AM → jue 31 11 AM</b><span>Toyota Camry o similar, cobertura total, C$408.40 ya pagados. La oficina está en Mississauga (996 Westport Crescent), con shuttle gratis desde Pearson: al llegar a la terminal llamá al +1 647-298-3251 y te mandan un chofer. Confirmalo el sábado 26, porque el domingo están fuera de horario. En el mostrador: C$172 + depósito de C$350. Esperá el correo de confirmación (estaba “pendiente”).</span></div>
-<div class="tdo"><b>Wonderland WinterFest (dom 27)</b><span>Abre solo en fechas seleccionadas: confirmá que el 27 opere. Abre de 3 a 9 PM. Online sale un poco más barato que en la puerta.</span></div>
-<div class="tdo"><b>Opcional · Raptors vs Clippers (vie 1 ene, 7:30 PM)</b><span>El único partido en casa del viaje, en Scotiabank Arena (pegado a Union). Ticketmaster; mirá precios ya. No está en el presupuesto.</span></div>
-<div class="tdo"><b>Niagara (mar 29)</b><span>Butterfly Conservatory y Clifton Hill Fun Pass: se pagan en la puerta.</span></div>
-<div class="tdo"><b>🌿 Zaza · reglas rápidas</b><span>Solo tiendas legales (las 10 del mapa): cierran a más tardar a las 11 PM, así que una "dispensary 24 horas" no es legal. Hay que tener 19+ y llevar el pasaporte. Máximo 30 g encima. Nada en el auto, ni de pasajero, y no se maneja después. En el Airbnb está prohibido fumar (multa de $500): afuera. No lo lleven en el vuelo de vuelta: sacarlo de Canadá es ilegal y en Costa Rica también.</span></div>
-<div class="tdo date"><b>Antes del 15 dic</b><span>Confirmá la plata de tu papá: el plan de 🐷 Ahorro cuenta con ella.</span></div>
-<div class="tdo date"><b>1 ene · Air Transat</b><span>Mandar los datos de pasajeros a Kiwi (24 h antes).</span></div>
-</div></div>
-<div class="cblock"><h4>🎟️ CityPASS ✅ · zoo, AGO y ROM</h4><div class="cnote">Incluye <b>CN Tower</b> y <b>Ripley's Aquarium</b> fijos, y eligieron <b>Toronto Zoo, AGO y ROM</b>. <b>Casa Loma no entra</b>: si igual la quieren, se paga en la puerta. El crucero por la bahía no opera en invierno.<br><br><b>Dónde cae cada una:</b><br>• <b>Zoo · vie 25</b>, de 11 AM a 4 PM. Sin reserva. Acá empieza a correr la CityPASS: 9 días seguidos, cubre hasta el 2 de enero.<br>• <b>AGO · lun 28</b>, reservado sin hora: entren a las 10:30, cuando abre.<br>• <b>ROM · mié 30</b>, reservado sin hora: a la 1:30, entre Mista Boiga y Kith.<br>• <b>CN Tower · jue 31 a las 4:45 PM</b> ✅: justo el atardecer (~4:50). Lleguen 4:30.<br>• <b>Ripley's · vie 1 ene</b>, sin reserva: a las 11 AM, antes de que se llene.<br><br><b>Tips:</b><br>• Los tickets llegan al correo y a la app: guardalos offline en el teléfono.<br>• En el ROM entrás por Queen's Park (la entrada de Bloor estaba en obras). Queda a 5 min de Kith.</div></div>
-<div class="cblock"><h4>🥩 Wagyu: dos experiencias</h4><div class="cnote"><b>Kobe es una marca de wagyu</b>: Tajima certificado de Hyogo. Los wagyu de ~$150 de los steakhouses de Calgary eran <b>australianos o americanos</b> (cruza con Angus): muy buenos, no A5 japonés.<br><br>
-<b>1. El steak de verdad · Maxime's (30 dic).</b> Lo cocinan ellos, sin show de DIY. Wagyu australiano NY striploin 6 oz <b>$79</b>, o A5 de Hyogo (la zona de Kobe) 4 oz <b>$100</b>. Para Jime, las mini wagyu burgers ($24). Total ~$150, o ~$175 con el A5.<br>
-<b>2. El viral DIY · Kyoto Katsugyu (almuerzo del 24).</b> Gyukatsu que sellás en la piedra, set Tajima ~$45 c/u: ~$115 los dos.<br><br>
-Para no pagar de más: no pidás el tomahawk ($360–450) ni el Kobe por onza de Shinji.</div></div>
-<div class="cblock"><h4>💵 Propina (no viene en la factura como en CR)</h4><div class="cnote">En Canadá la propina <b>no viene incluida</b>, a diferencia del 10% de servicio en Costa Rica. La ley no la obliga, pero en restaurante con mesero se da siempre.<br>• <b>Restaurante con mesero: 15%.</b> 18% si estuvo excelente. Así viene en el presupuesto.<br>• Calculala sobre el <b>subtotal antes del HST</b>. La maquinita la calcula sobre el total y te sugiere 18/20/25%: tocá <b>Custom</b> o <b>%</b> y poné 15.<br>• Revisá la factura: si ya dice <b>Gratuity</b> o <b>Service charge</b>, no des otra vez. Pasa en grupos grandes y a veces en Año Nuevo.<br>• <b>Mostrador, Tim Hortons, food courts, para llevar:</b> 0%. Podés tocar No tip sin pena.<br>• <b>Bar:</b> ~$1–2 por bebida. <b>Uber:</b> opcional, 10% si te ayudó con maletas. <b>Guías de tours:</b> $10–20 si estuvo buenísimo.</div></div>
+<div class="cblock"><h4>📌 Lo que falta</h4><div class="todo-list">${TODO_HTML}</div></div>
+${(window.TIPS||[]).map(t=>`<div class="cblock" id="ctip-${t.id}"><h4>${t.ic} ${t.t}</h4><div class="cnote tipc">${t.html}</div></div>`).join('')}
 <div class="cblock"><h4>📥 Mapa offline</h4><div id="offlineBox"><div class="cnote">Cargando el mapa…</div></div></div>
-<div class="cblock"><h4>🌡️ Clima</h4><div class="tempcards">
-  <div class="tcard"><div class="tcity2">Toronto</div><div class="ttemp">−1° / −8°</div><div class="tlbl">máx / mín típico</div><div class="tnote2">Viento del lago: se siente más frío que el número.</div></div>
-  <div class="tcard"><div class="tcity2">Niagara Falls</div><div class="ttemp">0° / −6°</div><div class="tlbl">máx / mín típico</div><div class="tnote2">La niebla de la catarata moja y se congela: capas y guantes.</div></div>
-</div><div class="cnote">La ropa está en el <a href="inventario.html" style="color:var(--glacier)">Inventario</a>.</div></div>
 `;
 
 function renderBudget(r){const el=document.getElementById('budget');if(!el)return;const tot=COSTS.reduce((a,c)=>a+c[3],0);
@@ -167,6 +139,7 @@ const CFG={start:[2026,11,24],tz:'America/Toronto',wxKey:'tor26:wx',
   onPanel(){renderBudget(RATES);fetch('https://open.er-api.com/v6/latest/CAD').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.USD&&d.rates.CRC)renderBudget({usd:d.rates.USD,crc:d.rates.CRC});}).catch(()=>{});}};
 </script>
 <script src="planner.js"></script>
+<script src="app.js"></script>
 <nav class="tabbar">
   <a class="on" href="toronto.html"><span class="ic">🍁</span><span>Toronto</span></a>
   <a href="inventario.html"><span class="ic">🎒</span><span>Inventario</span></a>
