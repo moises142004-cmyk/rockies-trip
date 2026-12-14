@@ -126,7 +126,7 @@ function sheetHtml(p) {
     row('📍', 'Dirección', inf.addr ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(inf.addr.split('·')[0] + (p.city && p.city !== 'Toronto' ? ', ' + p.city : ', Toronto'))}" target="_blank" rel="noopener">${esc(inf.addr)}</a>` : ''),
     row('🕒', 'Horario en el viaje', esc(inf.hours || '')),
     row('💵', 'Precio', price ? esc(price.replace(/^[\p{Extended_Pictographic}️]+\s*/u, '')) : ''),
-    row('🍽️', p.cat === 'super' ? 'Qué comprar' : 'Qué pedir', esc(inf.order || '')),
+    row(p.cat === 'comer' ? '🍽️' : '👀', p.cat === 'super' ? 'Qué comprar' : p.cat === 'comer' ? 'Qué pedir' : (p.cat === 'vintage' || p.cat === 'shops' || p.cat === 'hype') ? 'Qué buscar' : 'Qué no perderse', esc(inf.order || '')),
     row('🎟️', 'Entrada', esc(inf.entry || '')),
     row('💳', 'Pago', esc(inf.pay || '')),
     row('🧭', 'Distancia', esc(distTxt(p)))

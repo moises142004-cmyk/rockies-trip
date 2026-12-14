@@ -10,6 +10,32 @@ window.PLACE_INFO = {
  eatoncentre:{name:"CF Toronto Eaton Centre",addr:"220 Yonge St",web:"https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre",
   hours:"24 dic: cierra temprano (9 AM – 5 PM en 2025). 25: cerrado. 26, Boxing Day: abre temprano (7–8 AM).",
   order:"Para comer barato: Urban Eatery (abajo, lado norte, ~25 locales) o Queen's Cross Food Hall (lado sur). Se pide en el mostrador y no se deja propina."},
+ katsugyu:{name:"Kyoto Katsugyu",addr:"134 Dundas St E",web:"https://www.blogto.com/restaurants/kyoto-katsugyu-toronto/",
+  hours:"Almuerzo de 12 a 3 PM y cena desde las 5 PM. El 24 confirmá en Google Maps.",
+  order:"Set de wagyu (~$45 c/u) o el de lomo (~$28). Viene con arroz con cebada, sopa miso, repollo, wasabi fresco y tres salsas. Sellalo poco: un toque por lado en la piedra.",pay:"Tarjeta. Se deja ~15% de propina."},
+ rolsan:{name:"Rol San",addr:"388 Spadina Ave",web:"https://rolsan.website",tel:"+14169771128",
+  hours:"Dim sum todo el día: de 10 AM a medianoche (viernes y sábado hasta las 3 AM).",
+  order:"Har gow (camarón), siu mai, rollos de arroz con camarón y bollos de cerdo BBQ. Pedí 5–6 platitos para los dos.",pay:"Efectivo y tarjeta."},
+ casaloma:{name:"Casa Loma",addr:"1 Austin Terrace",web:"https://casaloma.ca",
+  hours:"Christmas at the Castle: de 9:30 AM a 5 PM, última entrada 4:30. Confirmá que abra el 1 de enero.",
+  entry:"Por fuera y desde la entrada: gratis. Adentro: ~$45 + impuestos c/u, mejor comprado online. No está en su CityPASS (eligieron zoo, AGO y ROM).",
+  order:"Adentro: el pasadizo secreto a las caballerizas, las torres (escaleras angostas) y el gran salón decorado."},
+ baldwinsteps:{name:"Baldwin Steps",addr:"Spadina Rd y Davenport Rd",
+  hours:"Abierto siempre. Atardecer el 1 de enero ~4:50 PM.",
+  entry:"Gratis. Los escalones pueden tener hielo: bajen por el lado de la baranda."},
+ bentway:{name:"The Bentway · pista de patinaje",addr:"250 Fort York Blvd",web:"https://thebentway.ca/event/winter-skating",
+  hours:"Del 12 dic al 3 ene: todos los días de 12 a 9 PM. Temporada hasta el 28 feb.",
+  entry:"Patinar es gratis. Alquilan patines, cascos, gorros y guantes ahí."},
+ holidayhills:{name:"Holiday Hills · STACKT market",addr:"28 Bathurst St",web:"https://stacktmarket.com/holiday-hills/",
+  hours:"En 2025: de 12 a 10 PM hasta el 28 dic, cerrado los lunes. Confirmá las fechas 2026.",
+  entry:"Gratis. Las bebidas y la comida de los contenedores se pagan aparte."},
+ vvweston:{name:"Value Village · Weston Rd",addr:"2549 Weston Rd",web:"https://stores.savers.com/on/toronto/valuevillage-thrift-store-2179.html",
+  hours:"Lunes a sábado de 9 AM a 9 PM, domingo de 10 AM a 8 PM. No publica horario de feriados.",
+  order:"Chaquetas, hoodies y jeans primero: es lo que más rota.",pay:"Tarjeta y efectivo."},
+ epoch:{name:"Mercado europeo · Ritz-Carlton",addr:"181 Wellington St W",
+  entry:"Entrar es gratis."},
+ greta:{name:"GRETA Bar",addr:"590 King St W",
+  entry:"Los juegos se pagan aparte: pónganse un tope antes de entrar."},
  airbnb:{addr:"Fort York Blvd (la dirección exacta está en tu app de Airbnb)",web:"https://www.airbnb.com.co/rooms/1678874488020539606",
   hours:"Llegada autónoma. Temprano (desde las 2 PM) o salida tarde: $30 por hora, pedilo con un día de anticipación.",
   entry:"Registro del edificio obligatorio 48 h antes: nombre, foto del pasaporte, teléfono, correo y hora de llegada."},
@@ -97,14 +123,16 @@ window.PLACE_INFO = {
 window.TIPS = [
  {id:"ahorro",ic:"💸",t:"Plan ahorro",s:"Comida, actividades y transporte más baratos",html:`
 <p>Lo que cambió el 14 de diciembre para gastar menos, sin perder lo lindo del viaje.</p>
-<h5>Comida: ~$1.050 para los dos (antes ~$1.415)</h5>
+<h5>Comida: ~$1.170 para los dos (antes ~$1.415)</h5>
 <ul><li><b>Desayuno en el Airbnb todos los días.</b> Solo el 24 desayunan afuera (Carousel).</li>
 <li><b>Tres cenas en casa:</b> Nochebuena, Navidad y el 1 de enero, cuando casi todo está cerrado.</li>
+<li><b>Kyoto Katsugyu se queda</b> el 24: el wagyu que sellan ustedes en la piedra (~$115 los dos).</li>
 <li><b>Picnic en el zoo</b> con sándwiches del Airbnb.</li>
 <li><b>Las tres cenas lindas se quedan:</b> Kinka (28), Maxime's (30) y Amsterdam (31).</li>
-<li><b>Cambios:</b> Kyoto Katsugyu → food court del Eaton · Pai → Kinton Ramen · Jongro y la poutine → cena en casa · sin Kith Treats · Bonito's cerró → Matty's Patty's.</li></ul>
+<li><b>Cambios:</b> Pai → Kinton Ramen · Jongro y la poutine → cena en casa · sin Kith Treats · Bonito's cerró → Matty's Patty's.</li></ul>
 <h5>Actividades: ~$156 en la puerta</h5>
-<ul><li>Wonderland (~$100) y las mariposas (~$56). Sin el Fun Pass de Clifton Hill ($79) y sin comprar trineo ($20).</li></ul>
+<ul><li>Wonderland (~$100) y las mariposas (~$56). Sin el Fun Pass de Clifton Hill ($79) y sin comprar trineo ($20).</li>
+<li><b>Gratis para llenar los ratos libres:</b> patinar en The Bentway (25 y 1), Holiday Hills (26), Baldwin Steps y Casa Loma por fuera (1), el mercado europeo del Ritz (31). Thrift: Value Village de Weston Rd (28).</li></ul>
 <h5>Transporte: ~$115 (antes ~$190)</h5>
 <ul><li>Los detalles están en <a href="#" data-tip="moverse">Moverse barato</a>.</li></ul>
 <p class="tip-note">Tus números personales (débito, tarjeta y regalos) están en <a href="plata.html">💰 Plata</a>, con contraseña.</p>`},
