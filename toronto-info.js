@@ -2,8 +2,11 @@
    qué pedir, links. Clave = pk del lugar (o id del tesoro). Revisado el 14 dic 2026: los horarios de
    fiestas que dicen "2025" son el patrón del año pasado, confirmalos ese día. */
 window.PLACE_INFO = {
- yyz:{name:"Aeropuerto Pearson (YYZ) · Terminal 1",addr:"Terminal 1, Toronto Pearson",web:"https://www.torontopearson.com",
+ yyz:{name:"Aeropuerto Pearson (YYZ)",addr:"Porter llega a la Terminal 3 · UP Express en la Terminal 1",web:"https://www.torontopearson.com",
   entry:"UP Express a Union: $9.25 tocando tarjeta (el ticket de papel es $12.35). Tocá al subir y al bajar."},
+ bagsaway:{name:"BagsAway · guardar la maleta",addr:"SkyWalk, al lado del UP Express · Union Station",web:"https://bagsaway.com/map/upexpress-union-station-baggage-storage",
+  hours:"Lunes a viernes 7 AM – 11:59 PM. El 24 sin confirmar: reservá en línea antes de ir.",
+  entry:"$11 por día la maleta normal ($13.60 la grande), más impuesto."},
  stlawrence:{name:"St. Lawrence Market · Carousel Bakery",addr:"93 Front St E · piso de arriba, puesto 42",web:"https://www.stlawrencemarket.com",
   hours:"Cerrado los lunes. El 24 abre temprano y cierra a media tarde; cerrado el 25, el 26 y el 1 de enero.",
   order:"El sándwich de peameal bacon (~$9). Ponele mostaza del mostrador; con huevo y queso si tenés hambre.",pay:"Efectivo, débito, Visa y Mastercard."},
@@ -37,7 +40,7 @@ window.PLACE_INFO = {
  greta:{name:"GRETA Bar",addr:"590 King St W",
   entry:"Los juegos se pagan aparte: pónganse un tope antes de entrar."},
  airbnb:{addr:"Fort York Blvd (la dirección exacta está en tu app de Airbnb)",web:"https://www.airbnb.com.co/rooms/1678874488020539606",
-  hours:"Llegada autónoma. Temprano (desde las 2 PM) o salida tarde: $30 por hora, pedilo con un día de anticipación.",
+  hours:"Check-in jue 24: 2:10 PM, llegada autónoma. Temprano (desde las 2 PM) o salida tarde: $30 por hora, pedilo con un día de anticipación.",
   entry:"Registro del edificio obligatorio 48 h antes: nombre, foto del pasaporte, teléfono, correo y hora de llegada."},
  loblawslk:{addr:"15A Bathurst St · edificio del reloj",web:"https://www.loblaws.ca",
   hours:"8 AM – 10 PM. 24 dic: cierra temprano. 25 dic y 1 ene: cerrado.",

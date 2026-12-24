@@ -158,6 +158,8 @@ window.PHOTOS = {
   {url:"img/u-1647482770207-4e8f5ba7b33e.jpg",m:"img/m/u-1647482770207-4e8f5ba7b33e.jpg",thumb:"img/t/u-1647482770207-4e8f5ba7b33e.jpg",caption:"Poutine",credit:"Foto de referencia · Unsplash"},
   {url:"img/u-1578619918896-128ac25d1a86.jpg",m:"img/m/u-1578619918896-128ac25d1a86.jpg",thumb:"img/t/u-1578619918896-128ac25d1a86.jpg",caption:"Poutine de Smoke's",credit:"Foto de referencia · Unsplash"},
   {url:"img/u-1586805608485-add336722759.jpg",m:"img/m/u-1586805608485-add336722759.jpg",thumb:"img/t/u-1586805608485-add336722759.jpg",caption:"Poutine para llevar",credit:"Foto de referencia · Unsplash"}]},
+ "bagsaway":{photos:[
+  {url:"img/w-union-station-toronto-30427373561-jpg.jpg",m:"img/m/w-union-station-toronto-30427373561-jpg.jpg",thumb:"img/t/w-union-station-toronto-30427373561-jpg.jpg",caption:"Union Station",credit:"Foto: remundo · CC BY-SA 2.0"}]},
  "upexpress":{photos:[
   {url:"img/upexpress-1.jpg",m:"img/m/upexpress-1.jpg",thumb:"img/t/upexpress-1.jpg",caption:"UP Express",credit:"Foto: 분당선M · CC BY-SA 3.0"},
   {url:"img/upexpress-2.jpg",m:"img/m/upexpress-2.jpg",thumb:"img/t/upexpress-2.jpg",caption:"UP Express",credit:"Foto: Dillan Payne · CC BY-SA 2.0"},
