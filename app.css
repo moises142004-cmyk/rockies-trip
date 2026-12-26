@@ -163,6 +163,7 @@
   .pv-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .pv-meta span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#D2DCE8}
   .pv-blurb{font-size:15px;line-height:1.55;color:#D5DEEA}
+  .pv-live{display:block;margin-top:14px;padding:15px;border-radius:14px;background:var(--amber);color:#241500;font:700 16px var(--disp);text-align:center;text-decoration:none}
   .pv-tip{margin-top:12px;border-radius:14px;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.25)}
   .pv-tip summary{list-style:none;padding:11px 14px;font:600 14px var(--disp);color:var(--amber);cursor:pointer;display:flex;justify-content:space-between}
   .pv-tip summary::-webkit-details-marker{display:none}

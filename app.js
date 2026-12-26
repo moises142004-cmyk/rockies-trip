@@ -388,6 +388,7 @@ function renderPlan() {
       <h1>${esc(d.title)}</h1>
       <div class="pv-meta"><span>${esc(d.trans)}</span><span>${esc(wxTxt(di))}</span>${d.cost ? `<span>💵 ${esc(d.cost)} · CAD, los dos</span>` : ''}${ROUTE_KM[di] ? `<span>🧭 ${ROUTE_KM[di]} km</span>` : ''}</div>
       <p class="pv-blurb">${esc(d.blurb)}</p>
+      ${d.live ? `<a class="pv-live" href="${esc(d.live)}">📍 Ruta en vivo · abrir mapa</a>` : ''}
       <details class="pv-tip"><summary>Tip del día</summary><p>${esc(d.tip)}</p></details>
     </div>
     <ol class="line" style="--dc:${dc}">${stops}</ol>

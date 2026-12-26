@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ruta en vivo · Sáb 26 dic</title><meta name="theme-color" content="#0A0F18"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;height:100dvh}
+#map{flex:1;min-height:0;background:#dfe5ea}
+.top{position:absolute;z-index:900;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto;border:0;background:#0F1725;color:var(--frost);font:600 14px var(--body);border-radius:12px;padding:12px 14px;min-height:44px;text-decoration:none;box-shadow:0 2px 10px #0006}
+#gps{display:none;position:absolute;z-index:900;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));background:#F5A623;color:#241500;border:0;border-radius:12px;padding:13px;font:600 15px/1.35 var(--body);text-align:left}
+#card{background:#0F1725;padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-height:56dvh;overflow:auto}
+.k{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mist)}
+#dist{color:var(--glacier);font-weight:600}
+h1{font:700 22px/1.15 var(--disp);margin:5px 0 7px}
+#how{padding-left:20px;font-size:16px;line-height:1.42}#how li{margin:2px 0}
+#note{font-size:14px;line-height:1.4;color:#B9C6D6;margin-top:7px}#note a{color:var(--glacier)}
+#arr{margin-top:9px;padding:10px 12px;border-radius:10px;background:#1A2740;font-size:15px;line-height:1.4}#arr:empty{display:none}#arr b{color:var(--amber)}
+#here{display:none;margin-top:9px;padding:10px 12px;border-radius:10px;background:#82C08A;color:#08210d;font-weight:600}
+.b{display:flex;gap:8px;margin-top:12px}.b button{min-height:50px;border:0;border-radius:12px;font:700 16px var(--body);background:#22304A;color:var(--frost);padding:0 16px}.b #next{flex:1;background:var(--amber);color:#241500}.b button:disabled{opacity:.35}
+#list{display:none;position:fixed;inset:0;z-index:1200;background:#0F1725;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 30px}#list.on{display:block}
+#list button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--frost);font:500 16px/1.3 var(--body);padding:13px 4px;min-height:50px}#list button.on{color:var(--amber);font-weight:700}#list small{margin-left:auto;color:var(--mist);white-space:nowrap;font-size:13.5px}#list .x{justify-content:center;background:#22304A;border-radius:12px;margin-bottom:8px}
+.pin{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #0F1725;display:grid;place-items:center;font-size:15px}.pin.on{width:42px;height:42px;font-size:21px;border:3px solid #E0531F}
+.me{width:22px;height:22px;border-radius:50%;background:#1A73E8;border:3px solid #fff;box-shadow:0 0 0 2px #1A73E855,0 1px 6px #0008;position:relative}
+.cone{position:absolute;left:50%;top:50%;width:0;height:0;margin:-34px 0 0 -11px;border:11px solid transparent;border-top:0;border-bottom:20px solid #1A73E8;transform-origin:11px 34px;display:none}
+.leaflet-control-attribution{font-size:9px!important}
+</style></head><body>
+<div id="map"></div>
+<div class="top"><a href="toronto.html#plan/3">‹ Planner</a><button id="all">☰ Paradas</button><button id="loc">📍 Yo</button></div>
+<button id="gps"></button>
+<section id="card"><div class="k"><span id="num"></span><span id="dist"></span></div><h1 id="t"></h1><ul id="how"></ul><p id="note"></p><div id="arr"></div><div id="here" role="status"></div>
+<div class="b"><button id="prev" aria-label="Paso anterior">‹</button><button id="next"></button></div></section>
+<div id="list"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="hoy-data.js"></script>
+<script>
+const $=i=>document.getElementById(i),S=HOY,KEY='jm:hoy26';let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+let i=saved==null?0:Math.min(S.length-1,Math.max(0,+saved||0)),picked=saved!=null,me=null,follow=false,firstFix=true,reT=0,extra=null,buzzed=-1,reqId=0;
+const map=L.map('map',{zoomControl:false}).setView([43.6366,-79.4066],17);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,crossOrigin:true,attribution:'Esri · OpenStreetMap · TTC'}).addTo(map);
+const lines=S.map(s=>L.polyline(s.g,{color:'#7C8896',weight:4,opacity:.45}).addTo(map));
+const cur=[L.polyline([],{color:'#fff',weight:11,opacity:.95}).addTo(map),L.polyline([],{weight:6}).addTo(map)];
+const pin=(s,on)=>L.divIcon({className:'',html:`<div class="pin${on?' on':''}">${s.ic}</div>`,iconSize:on?[42,42]:[30,30]});
+const pins=S.map((s,k)=>L.marker(s.to,{icon:pin(s),title:s.t}).on('click',()=>go(k)).addTo(map));
+const meM=L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="me"><i class="cone" id="cone"></i></div>',iconSize:[22,22]}),interactive:false,zIndexOffset:3000}),acc=L.circle([0,0],{radius:1,stroke:false,fillColor:'#1A73E8',fillOpacity:.13,interactive:false});
+const m2=(a,b)=>map.distance(a,b),fm=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
+function lineDist(p,g){const kx=80500,ky=111200;let best=1e9;for(let k=1;k<g.length;k++){const ax=(g[k-1][1]-p[1])*kx,ay=(g[k-1][0]-p[0])*ky,bx=(g[k][1]-p[1])*kx,by=(g[k][0]-p[0])*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0;best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy))}return best}
+function frame(){const b=L.latLngBounds(S[i].g);if(me&&m2(me,S[i].to)<3000)b.extend(me);map.fitBounds(b,{paddingTopLeft:[40,80],paddingBottomRight:[40,30],maxZoom:18})}
+function go(k,keep){i=k;picked=true;if(!keep)follow=false;try{localStorage.setItem(KEY,i)}catch(e){}reqId++;extra=null;reT=0;$('list').classList.remove('on');draw();frame();arrivals()}
+function draw(){const s=S[i],tram=s.m==='tram';
+ $('num').textContent=`Paso ${i+1} de ${S.length} · ${tram?'Tranvía '+s.line:'A pie, '+s.min+' min'}${s.time?' · '+s.time:''}`;$('t').textContent=s.ic+' '+s.t;$('how').innerHTML=s.how.map(h=>`<li>${h}</li>`).join('');$('note').innerHTML=s.note;$('arr').textContent='';
+ $('prev').disabled=!i;$('next').textContent=i===S.length-1?'Empezar de nuevo':tram?'Ya me bajé ›':'Llegué ›';
+ cur[0].setLatLngs(s.g);cur[1].setLatLngs(s.g).setStyle({color:tram?'#D3202A':'#1A73E8',dashArray:tram?null:'1 10'});
+ lines.forEach((l,k)=>l.setStyle({opacity:k<i?.15:.45}));pins.forEach((p,k)=>{p.setIcon(pin(S[k],k===i));p.setZIndexOffset(k===i?1000:0);p.setOpacity(k<i?.4:1)});near()}
+function near(){const s=S[i],h=$('here');h.style.display='none';if(!me){$('dist').textContent='';return}
+ const d=m2(me,s.to);$('dist').textContent=(s.m==='tram'?'Te bajás a ':'Te falta ')+fm(d);
+ const lim=s.m==='tram'?130:35;if(d<lim){h.textContent=s.m==='tram'?'Bajate en esta parada: '+s.off:'Llegaste.';h.style.display='block';if(buzzed!==i){buzzed=i;navigator.vibrate&&navigator.vibrate([200,100,200])}}
+ else if(s.m==='walk'&&d<4000&&acc.getRadius()<60&&lineDist(me,extra||s.g)>45&&Date.now()-reT>20000)reroute()}
+async function reroute(){reT=Date.now();const id=reqId,s=S[i];try{const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${me[1]},${me[0]};${s.to[1]},${s.to[0]}?overview=full&geometries=geojson`).then(r=>r.json());if(id!==reqId)return;extra=r.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);extra.push(s.to);cur.forEach(l=>l.setLatLngs(extra))}catch(e){}}
+async function arrivals(){const s=S[i],id=reqId,next=S[i+1],t=s.m==='tram'?s:next&&next.m==='tram'?next:null;if(!t){return}
+ try{const d=await fetch(`https://webservices.umoiq.com/service/publicJSONFeed?command=predictions&a=ttc&r=${t.line}&stopId=${t.stop}`,{cache:'no-store'}).then(r=>r.json());if(id!==reqId)return;
+ const A=x=>x?Array.isArray(x)?x:[x]:[];const p=A(d.predictions).flatMap(q=>A(q.direction)).filter(x=>x.title.startsWith(t.dir)).flatMap(x=>A(x.prediction)).map(x=>+x.epochTime).filter(x=>x>Date.now()-20000).sort((a,b)=>a-b).slice(0,3);
+ $('arr').innerHTML=p.length?`Próximos ${t.line}: <b>${p.map(x=>{const n=Math.max(0,Math.round((x-Date.now())/60000));return n?n+' min':'ya'}).join(', ')}</b>`:`El TTC no da hora para el ${t.line} ahora. Mirá la pantalla de la parada.`}catch(e){if(id===reqId)$('arr').textContent='No pude cargar la hora del tranvía. Reintento solo.'}}
+function msg(t){$('gps').textContent=t;$('gps').style.display=t?'block':'none'}
+let wid=null;function start(){if(!navigator.geolocation){msg('Este navegador no da ubicación. Abrí la página en Safari o Chrome.');return}if(wid!=null)navigator.geolocation.clearWatch(wid);if(!me)msg('Buscando tu ubicación. Tocá «Permitir» si te pregunta.');
+ wid=navigator.geolocation.watchPosition(p=>{msg('');me=[p.coords.latitude,p.coords.longitude];meM.setLatLng(me).addTo(map);acc.setLatLng(me).setRadius(p.coords.accuracy).addTo(map);
+ if(firstFix){firstFix=false;if(!picked){let b=0,bd=1e9;for(let k=0;k<6;k++){const d=lineDist(me,S[k].g);if(d<=bd+(k===3?15:-10)){b=k;bd=Math.min(d,bd)}}if(bd<400)i=b;draw();arrivals()}frame()}else if(follow)map.panTo(me);
+ near()},e=>{msg(e.code===1?'La ubicación está bloqueada. Activala para el navegador en Ajustes y tocá acá.':'No encuentro tu ubicación. Tocá acá para reintentar.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
+$('gps').onclick=start;map.on('dragstart',()=>follow=false);
+let comp=false;function heading(e){const h=e.webkitCompassHeading!=null?e.webkitCompassHeading:e.absolute&&e.alpha!=null?360-e.alpha:null,c=$('cone');if(h!=null&&c){c.style.display='block';c.style.transform=`rotate(${h}deg)`}}
+$('loc').onclick=()=>{follow=true;if(me)map.setView(me,Math.max(17,map.getZoom()));start();if(!comp){comp=true;const D=window.DeviceOrientationEvent;if(D&&D.requestPermission)D.requestPermission().then(r=>{r==='granted'?addEventListener('deviceorientation',heading):comp=false}).catch(()=>comp=false);else{addEventListener('deviceorientationabsolute',heading)}}};
+$('next').onclick=()=>go(i===S.length-1?0:i+1);$('prev').onclick=()=>i&&go(i-1);
+$('all').onclick=()=>{$('list').innerHTML='<button class="x">Volver al mapa</button>'+S.map((s,k)=>`<button data-k="${k}" class="${k===i?'on':''}"><span>${s.ic}</span><span>${s.t}</span><small>${s.time||(s.min?s.min+' min':'')}</small></button>`).join('');$('list').classList.add('on')};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k!=null?go(+b.dataset.k):$('list').classList.remove('on')};
+let wl=null;async function wake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();start();arrivals()}});
+draw();frame();arrivals();start();wake();setInterval(arrivals,20000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
