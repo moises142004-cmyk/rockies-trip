@@ -489,6 +489,7 @@ function buildMobile() {
       <button data-v="map"><span class="i">🗺️</span>Mapa</button><button data-v="plan"><span class="i">📅</span>Plan</button>
       <button data-v="places"><span class="i">📍</span>Lugares</button><button data-v="tips"><span class="i">📓</span>Libreta</button>
       <a href="plata.html"><span class="i">💰</span>Plata</a>
+      <a href="tren.html"><span class="i">🚋</span>TTC</a>
     </nav>`;
   document.body.appendChild(ui);
   if (!MAP_OK) { const nm = document.createElement('div'); nm.className = 'm-nomap'; nm.innerHTML = '<p>El mapa no cargó en esta red. El Plan, los Lugares y la Libreta funcionan igual.</p>'; ui.prepend(nm); }
