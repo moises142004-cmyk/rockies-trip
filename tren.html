@@ -1,47 +1,69 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TTC en vivo</title><meta name="theme-color" content="#0A0F18"><meta name="robots" content="noindex">
+<title>TTC en vivo</title><meta name="theme-color" content="#E9E6DF"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;height:100dvh}
-#map{flex:1;min-height:170px;background:#dfe5ea}
-.top{position:absolute;z-index:900;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:none}
-.top button{pointer-events:auto;border:0;background:#0F1725;color:var(--frost);font:600 14px var(--body);border-radius:12px;padding:0 13px;min-height:44px;box-shadow:0 2px 10px #0006}
-.top .tr.on{background:var(--frost);color:#0A0F18}#loc{margin-left:auto}
-#gps{display:none;position:absolute;z-index:900;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));background:#F5A623;color:#241500;border:0;border-radius:12px;padding:13px;font:600 15px/1.35 var(--body);text-align:left}
-#card{background:#0F1725;padding:13px 16px;max-height:62dvh;overflow:auto;flex:none}
-.k{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mist)}#dist{color:var(--glacier);font-weight:600}
-h1{font:700 22px/1.15 var(--disp);margin:4px 0 8px}
-#how{padding-left:20px;font-size:16px;line-height:1.42;margin-top:9px}
-.bx{border-radius:12px;padding:11px 13px;margin-top:8px;font-size:15px;line-height:1.38}
-.ok{background:#12351F;border:1.5px solid #4FBF73}.no{background:#3A1717;border:1.5px solid #E0605A}.in{background:#1A2740}
-.bx .l{font-weight:700;font-size:13.5px}.ok .l{color:#8BE3A6}.no .l{color:#FFA9A3}
-.big{display:flex;align-items:center;gap:11px;margin:5px 0 3px}.big>span:nth-child(2){flex:1;min-width:0;font-weight:600;font-size:16px}
-.rt{font:700 21px/1 var(--disp);padding:7px 9px;border-radius:8px;background:#fff;color:#0A0F18}.y{background:#FFC72C}
-.big small{display:block;font-weight:500;font-size:14px;color:#C7D2E0}.big strong{font:700 20px var(--disp);white-space:nowrap}
-#chk{display:flex;gap:8px;margin-top:8px}#chk label{flex:1;font:500 15px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--frost);margin:0;align-self:center}#num2{width:108px;min-height:48px;border-radius:10px;border:1.5px solid #5A6B85;background:#0A0F18;color:#fff;font:700 20px var(--disp);text-align:center}
-#num2::placeholder{color:#7F8FA6;font-weight:500}
-.b{display:flex;gap:8px;position:sticky;bottom:-13px;margin:8px -16px -13px;padding:9px 16px 12px;background:#0F1725}.b button{min-height:50px;border:0;border-radius:12px;font:700 16px var(--body);background:#22304A;color:var(--frost);padding:0 18px}.b #next{flex:1;background:var(--amber);color:#241500}.b button:disabled{opacity:.35}
-#st{font-size:13px;color:var(--mist);margin-top:8px}
-nav{flex:none;display:flex;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#090E16;border-top:1px solid #ffffff14}
-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mist);font:500 11px var(--body);text-decoration:none}nav i{font-style:normal;font-size:20px;line-height:1}nav .on{color:var(--frost);box-shadow:inset 0 2px var(--amber)}
-.pin{width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #E0531F;display:grid;place-items:center;font-size:18px}
+:root{color-scheme:light dark;--ink:#1C1C1E;--ink2:#54545A;--gl:rgba(250,249,246,.8);--edge:rgba(255,255,255,.75);--fill:rgba(120,118,112,.16);--red:#9B1C22;--redt:#9B1C22;--ok:#17663A;--cream:#F6ECD2;--blk:#171513;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--sign:Oswald,"Arial Narrow",sans-serif}
+@media (prefers-color-scheme:dark){:root{--ink:#F5F5F7;--ink2:#B9B9C0;--gl:rgba(30,29,28,.8);--edge:rgba(255,255,255,.14);--fill:rgba(200,196,186,.16);--red:#A9252B;--redt:#FF9C95;--ok:#7FDBA0}.leaflet-tile-pane{filter:saturate(.3) brightness(.62) contrast(1.05)!important}}
+*{-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#E9E6DF;color:var(--ink);font-family:var(--sans)}
+#map{position:fixed;inset:0;background:#E4E2DC;z-index:0}.leaflet-tile-pane{filter:saturate(.35) contrast(.94) brightness(1.04)}
+.glass{background:var(--gl);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border:.5px solid var(--edge);box-shadow:0 10px 34px rgba(20,16,10,.2),inset 0 .5px 0 var(--edge)}
+button{font-family:var(--sans);color:inherit;border:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2F7CF6;outline-offset:2px}
+.top{position:fixed;z-index:900;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;padding:3px;border-radius:999px}.seg button{min-height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px}.seg .on{background:var(--blk);color:var(--cream)}
+#loc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}#loc.on{color:#2F7CF6}
+.top svg,#dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gps{display:none;position:fixed;z-index:900;left:12px;right:12px;top:calc(70px + env(safe-area-inset-top));border-radius:18px;padding:13px 16px;font-weight:600;font-size:15px;line-height:1.35;text-align:left}
+#dock{position:fixed;z-index:1000;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.7);display:flex;flex-direction:column;gap:8px;max-width:520px;margin:auto}
+#card{border-radius:28px;padding:0 14px 14px;max-height:calc(100dvh - 210px);overflow:auto}
+#grab{display:block;width:100%;height:24px}#grab::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:var(--ink2);opacity:.45;margin:auto}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 10px}
+h1{font:700 23px/1.15 var(--sans);letter-spacing:-.02em}
+#st{font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}#st.v::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FA35B;margin-right:6px}#st.s{color:var(--redt);white-space:normal;text-align:right}
+/* letrero de tela de los tranvías viejos + tablero de paletas */
+.sign{display:flex;align-items:center;gap:12px;background:var(--blk);color:var(--cream);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px #3A342C,inset 0 8px 14px #0007}
+#tag{font:600 30px/1 var(--sign);min-width:34px;text-align:center}#tag.w{font-size:16px;min-width:0;letter-spacing:.03em}#tag.m{width:42px;height:42px;border-radius:50%;background:#F8C300;color:#171513;display:grid;place-items:center;font-size:25px}
+.mid{flex:1;min-width:0}#lb{font-size:13px;color:#CFC4A9}#nm{font:600 23px/1.12 var(--sign);text-transform:uppercase;letter-spacing:.012em}#nm.l{font-size:18px}
+.fl{text-align:center;flex:none}#dg{display:flex;gap:3px;justify-content:center}#dg i{font:600 30px/42px var(--sign);width:27px;height:42px;border-radius:5px;background:linear-gradient(#37322B 49%,#0B0A09 49% 51%,#2B2721 51%);color:var(--cream);font-style:normal;transform-origin:50% 50%}#dg i.p{width:11px}#dg i.f{animation:fl .42s ease-out}
+@keyframes fl{0%{transform:rotateX(0)}45%{transform:rotateX(-88deg)}55%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}@media (prefers-reduced-motion:reduce){#dg i.f{animation:none}}
+#un{font-size:13px;color:#CFC4A9;margin-top:4px}
+.ln{font-size:15px;line-height:1.4;margin:10px 4px 0}.ln:empty{display:none}#no{color:var(--redt);font-weight:500}#nx{color:var(--ink2)}
+#warn{border-radius:16px;font-size:16px;line-height:1.35;font-weight:600;margin-bottom:10px;padding:13px 15px}#warn:empty{display:none}#warn.no{background:var(--red);color:#fff}#warn.ok{background:#17663A;color:#fff}
+#chk{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:16px;padding:7px 7px 7px 15px;margin-top:12px}#chk label{flex:1;font:500 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+#num2{width:104px;height:46px;border:0;border-radius:11px;background:var(--blk);color:var(--cream);font:600 23px var(--sign);letter-spacing:.07em;text-align:center}#num2::placeholder{color:#8F8672}
+#res{font-size:15px;line-height:1.38;margin:9px 4px 0}#res:empty{display:none}#res.ok{color:var(--ok)}#res.no{color:var(--redt)}
+.b{display:flex;gap:8px;position:sticky;bottom:0;margin-top:13px}.b button{min-height:54px;border-radius:17px;font-weight:650;font-size:17px}#prev{width:54px;background:var(--fill);display:grid;place-items:center}#prev:disabled{display:none}#next{flex:1;background:var(--red);color:#FFF6E0}#next:active,#prev:active,.seg button:active{transform:scale(.98)}
+#card.min .x{display:none!important}
+nav{display:flex;border-radius:26px;padding:5px}nav a{flex:1;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:20px;color:var(--ink2);font-size:11px;font-weight:500;text-decoration:none}nav .on{background:var(--fill);color:var(--redt);font-weight:600}
+.pin{width:20px;height:20px;border-radius:50%;background:#FFF6E0;border:5px solid #171513;box-shadow:0 1px 6px #0006}
 .me{width:22px;height:22px;border-radius:50%;background:#1A73E8;border:3px solid #fff;box-shadow:0 0 0 2px #1A73E855,0 1px 6px #0008}
-.car{transform:translate(-50%,-50%);width:max-content;padding:4px 7px;border-radius:8px;font:700 12.5px/1.1 var(--body);color:#fff;background:#8C2F2B;border:2px solid #fff;box-shadow:0 1px 6px #0007;text-align:center}.car.g{background:#14713A;font-size:14px}.car.n{background:#F5A623;color:#241500}.car.mine{outline:3px solid #F5A623}
-.leaflet-control-attribution{font-size:9px!important}
-@media (min-width:901px){#card,nav{width:100%;max-width:none}}
+.car{transform:translate(-50%,-50%);width:max-content;padding:3px 7px;border-radius:7px;font:600 12.5px/1.2 var(--sign);letter-spacing:.03em;color:#fff;background:#7A6F68;border:1.5px solid #fff;box-shadow:0 1px 5px #0005}.car.n{background:#F8C300;color:#171513}.car.g{background:#17663A;font-size:15px}.car.mine{background:#171513;color:#F6ECD2;font-size:16px;border-color:#F6ECD2}
+.leaflet-bottom{bottom:var(--dk,300px)}.leaflet-control-attribution{font-size:9px!important;background:#fffa!important;color:#333;border-radius:6px 0 0 6px}
+/* lugares: cada uno con su ícono */
+.rb{display:flex;gap:8px}.rb button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}#pins.on{background:var(--blk);color:var(--cream)}
+.pl{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;line-height:1;background:linear-gradient(155deg,#fff6 0,#fff0 55%),var(--c);border:2px solid #FFFaf0;box-shadow:0 3px 9px #0005;transform-origin:50% 50%;transition:transform .2s}.far .pl{transform:scale(.72)}.pl.on{transform:scale(1.28)}.nopins .plm{display:none!important}
+#place{display:none;border-radius:28px;padding:16px 14px 14px}.pv #place{display:block}.pv #card{display:none}
+.ph{display:flex;gap:13px;align-items:center;margin:0 2px}.ph .pl{width:56px;height:56px;border-radius:17px;font-size:30px;flex:none}.ph div:nth-child(2){flex:1;min-width:0}.ph h2{font:700 21px/1.15 var(--sans);letter-spacing:-.02em}.ph p{font-size:15px;line-height:1.35;color:var(--ink2);margin-top:3px}
+#px{width:44px;height:44px;border-radius:50%;background:var(--fill);display:grid;place-items:center;align-self:flex-start;flex:none}
+.hr{display:flex;gap:10px;justify-content:space-between;font-size:15px;line-height:1.35;margin:13px 4px 0}.hr span:first-child{color:var(--ink2);flex:none}.hr span:last-child{text-align:right;font-weight:600}.hr .o{color:var(--ok)}.hr .z{color:var(--redt)}
+.pb{display:flex;gap:8px;margin-top:15px}.pb a{flex:1;min-height:54px;border-radius:17px;display:grid;place-items:center;font-weight:650;font-size:16px;text-decoration:none;background:var(--fill);color:var(--ink)}.pb a:first-child{flex:1.6;background:var(--red);color:#FFF6E0}
+@media (prefers-reduced-transparency:reduce){.glass{background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style></head><body>
 <div id="map"></div>
-<div class="top"><button class="tr" data-v="ir">Ir a Eaton</button><button class="tr" data-v="casa">A casa</button><button id="loc">📍 Yo</button></div>
-<button id="gps"></button>
-<section id="card"><div class="k"><span id="num"></span><span id="dist"></span></div><h1 id="t"></h1>
-<div id="warn" role="alert"></div><div id="live"></div>
-<div id="chk"><label for="num2">¿Qué número tiene el tranvía?</label><input id="num2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4500"></div><div id="res" role="status"></div>
-<ul id="how"></ul><p id="st"></p>
-<div class="b"><button id="prev" aria-label="Paso anterior">‹</button><button id="next"></button></div></section>
-<nav aria-label="Secciones"><a href="toronto.html#mapa"><i>🗺️</i>Mapa</a><a href="toronto.html#plan"><i>📅</i>Plan</a><a href="toronto.html#lugares"><i>📍</i>Lugares</a><a href="toronto.html#libreta"><i>📓</i>Libreta</a><a href="plata.html"><i>💰</i>Plata</a><a class="on" href="tren.html" aria-current="page"><i>🚋</i>TTC</a></nav>
+<div class="top"><div class="seg glass"><button class="tr" data-v="ir">Al Eaton</button><button class="tr" data-v="casa">A casa</button></div><div class="rb"><button id="pins" class="glass" aria-label="Mostrar lugares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button><button id="loc" class="glass" aria-label="Mi ubicación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z"/></svg></button></div></div>
+<button id="gps" class="glass"></button>
+<div id="dock"><section id="card" class="glass"><button id="grab" aria-label="Achicar o agrandar el panel"></button>
+<div class="hd"><h1 id="t"></h1><span id="st"></span></div><div id="warn" role="alert"></div>
+<div class="sign"><div id="tag"></div><div class="mid"><div id="lb"></div><div id="nm"></div></div><div class="fl"><div id="dg"></div><div id="un"></div></div></div>
+<p class="ln" id="nx"></p><p class="ln x" id="no"></p><p class="ln x" id="how"></p>
+<div id="chk" class="x"><label for="num2">¿Es este? Poné el número del tranvía</label><input id="num2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></div><div id="res" role="status"></div>
+<div class="b"><button id="prev" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="next"></button></div></section>
+<section id="place" class="glass" aria-live="polite"></section>
+<nav class="glass" aria-label="Secciones"><a href="toronto.html#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</a><a href="toronto.html#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</a><a href="toronto.html#lugares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lugares</a><a href="toronto.html#libreta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3v18M13 8h3"/></svg>Libreta</a><a href="plata.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 10h18"/></svg>Plata</a><a class="on" href="tren.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="14" rx="3.5"/><path d="M5 11h14M8 21l1.5-3M16 21l-1.5-3M12 4V2M8.5 14.5h.01M15.5 14.5h.01"/></svg>TTC</a></nav></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="tren-data.js"></script>
 <script>
 const $=i=>document.getElementById(i),KEY='jm:ttc',UMO='https://webservices.umoiq.com/service/publicJSONFeed?a=ttc&command=',A=x=>x?Array.isArray(x)?x:[x]:[];
@@ -57,43 +79,45 @@ const m2=(a,b)=>map.distance(a,b),fm=m=>m<1000?Math.max(10,Math.round(m/10)*10)+
 function lineDist(p,g){const kx=80500,ky=111200;let best=1e9;for(let k=1;k<g.length;k++){const ax=(g[k-1][1]-p[1])*kx,ay=(g[k-1][0]-p[0])*ky,dx=(g[k][1]-p[1])*kx-ax,dy=(g[k][0]-p[0])*ky-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0;best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy))}return best}
 const off=()=>on&&S().m==='tram'&&me&&Date.now()-meT<30000&&accM<80&&lineDist(me,S().g)>200;
 const vib=k=>{if(buzz!==k){buzz=k;navigator.vibrate&&navigator.vibrate([250,120,250])}};
-function frame(){const s=S(),b=L.latLngBounds(s.m==='tram'&&!on?[s.g[0]]:s.g);if(s.m==='tram'&&!on)goodCars().slice(0,1).forEach(c=>cars[c.id]&&b.extend(cars[c.id].p));if(me&&m2(me,s.to)<6000)b.extend(me);map.fitBounds(b,{paddingTopLeft:[40,76],paddingBottomRight:[40,24],maxZoom:17})}
+const pad=()=>({paddingTopLeft:[44,90],paddingBottomRight:[44,$('dock').offsetHeight+34]});
+function frame(){const s=S(),b=L.latLngBounds(s.m==='tram'&&!on?[s.g[0]]:s.g);if(s.m==='tram'&&!on)goodCars().slice(0,1).forEach(c=>cars[c.id]&&b.extend(cars[c.id].p));if(me&&m2(me,s.to)<6000)b.extend(me);map.fitBounds(b,{...pad(),maxZoom:17})}
 /* goodCars: próximos del 509 en nuestra parada y dirección */
 function goodCars(){return preds.filter(p=>p.t>Date.now()-25000)}
 /* bueno = misma línea y va para nuestro lado, o está dando la vuelta en la terminal y es el próximo que sale */
 function isGood(id){const s=S(),c=cars[id],nx=goodCars().slice(0,2).some(p=>p.id===id);if(!c)return nx;if(c.line!==s.line)return false;return s.any||c.dir===s.dir||(on&&id===mine)||(nx&&m2(c.p,s.term)<320)}
-function go(k){touched=false;i=k;on=false;mine='';gen++;preds=[];badPreds=[];metro=null;walkG=null;reT=0;okAt=0;$('num2').value='';save();draw();frame();poll()}
-function draw(){const s=S(),n=VIAJES[trip].s.length;document.querySelectorAll('.tr').forEach(b=>b.classList.toggle('on',b.dataset.v===trip));
- $('num').textContent=`Paso ${i+1} de ${n}`;$('t').textContent=s.ic+' '+s.t;$('how').innerHTML=s.how.map(h=>`<li>${h}</li>`).join('');
- $('prev').disabled=!i&&!on;$('next').textContent=s.m==='walk'?(i===n-1?'Listo, empezar de nuevo':'Llegué ›'):on?'Ya me bajé ›':'Ya me subí ›';
- all.clearLayers();VIAJES[trip].s.forEach(x=>L.polyline(x.g,{color:'#6B7787',weight:4,opacity:.5,interactive:false}).addTo(all));
- const g=walkG||s.g;cur[0].setLatLngs(g);cur[1].setLatLngs(g).setStyle({color:s.m==='tram'?'#D3202A':s.m==='metro'?'#E0A800':'#1A73E8',dashArray:s.m==='walk'?'1 10':null});
- pin.setLatLng(s.m==='walk'||on?s.to:s.g[0]).setIcon(L.divIcon({className:'',html:`<div class="pin">${s.m==='walk'||on?'🏁':'🚏'}</div>`,iconSize:[36,36]}));live();drawCars();near()}
-function live(){const s=S();$('chk').style.display=s.m==='tram'?'flex':'none';let h='';
- if(s.m==='tram'){const g=goodCars();
-  if(!on){const f=g[0],b=badPreds.filter(p=>p.t>Date.now()-25000)[0];
-   h+=`<div class="bx ok"><div class="l">Subite a este</div><div class="big"><span class="rt">${s.line}</span><span>${s.sign}<small>${f?(f.id?'Tranvía nº '+f.id:'Próximo')+(f.id&&cars[f.id]&&!isGood(f.id)?'. Primero pasa para Exhibition y da la vuelta.':''):okAt?'El TTC no da hora ahora':'Buscando…'}</small></span><strong>${f?mins(f.t):''}</strong></div>${g[1]?`Después: ${g.slice(1,3).map(p=>(p.id?'nº '+p.id+' en ':'')+mins(p.t)).join(' · ')}`:''}</div>`;
-   h+=`<div class="bx no"><div class="l">No te subás</div><b>${s.bad}</b>${b?` · ${b.id?'nº '+b.id+' ':''}${mins(b.t)==='ya'?'llega ya':'llega en '+mins(b.t)}`:''}. ${s.badTxt}.${s.back?`<br><b>509 ${s.back}</b>: va para el otro lado.`:''}</div>`}
-  else if(off())h='';else if(mine&&cars[mine]&&isGood(mine)){const d=m2(cars[mine].p,s.to);h+=`<div class="bx ok"><div class="l">Vas bien · tranvía nº ${mine}</div>${d<350?`<b>Preparate para bajar: ${s.off}.</b>`:`Está a ${fm(d)} de ${s.off}.`}</div>`}
-  else h+=`<div class="bx in">Escribí abajo el número que ves adentro o afuera del tranvía y lo sigo en el mapa.</div>`}
- if(s.m==='metro'){const m=metro&&metro.length?metro.map(x=>x?x+' min':'ya'):null;
-  h+=`<div class="bx ok"><div class="l">${on?'Vas bien si pasás por':'Subite al que dice'}</div>${on?`<b style="font-size:18px">${s.ok1}</b>, la primera parada.`:`<div class="big"><span class="rt y">1</span><span>${s.sign}<small>Línea amarilla</small></span><strong>${m?m[0]:''}</strong></div>${m&&m[1]?'Después: '+m.slice(1,3).join(' · '):m?'':okAt?'El TTC no da hora ahora. Mirá la pantalla del andén.':'Buscando…'}`}</div>`;
-  h+=`<div class="bx no"><div class="l">${on?'Vas mal si ves':'No te subás'}</div>${on?`<b>${s.bad1}</b>. Bajate ahí, cruzá al otro andén y volvé.`:`<b>${s.bad}</b>. También es amarilla, pero va para el otro lado.`}</div>`}
- $('live').innerHTML=h;check();
- const now=Date.now(),a=okAt?Math.round((now-okAt)/1000):null;$('st').textContent=s.m==='walk'?'':a==null?'':a>45?`Sin datos nuevos del TTC hace ${a} s. Fiate del letrero.`:'Datos en vivo del TTC'+(s.m==='metro'?'. El TTC no publica el número de cada metro.':'.')}
+function go(k){closeP();touched=false;i=k;on=false;mine='';gen++;preds=[];badPreds=[];metro=null;walkG=null;reT=0;okAt=0;$('num2').value='';save();draw();frame();poll()}
+const walkEnd=()=>S().m==='walk'||on;
+function draw(){const s=S();document.querySelectorAll('.tr').forEach(b=>{b.classList.toggle('on',b.dataset.v===trip);b.setAttribute('aria-pressed',b.dataset.v===trip)});
+ $('t').textContent=on?s.t2:s.t;$('how').innerHTML=walkEnd()?s.how.join(' '):'';$('prev').disabled=!i&&!on;$('next').textContent=s.m==='walk'?(i===VIAJES[trip].s.length-1?'Listo':'Ya llegué'):on?'Ya me bajé':'Ya me subí';
+ $('tag').textContent=s.tag;$('tag').className=s.m==='walk'?'w':s.m==='metro'?'m':'';const nm=walkEnd()?(s.nm||s.off):s.sign;$('nm').textContent=nm;$('nm').className=nm.length>15?'l':'';$('lb').textContent=s.m==='walk'?'Hasta':on?'Bajate en':'Subite al que dice';
+ all.clearLayers();VIAJES[trip].s.forEach(x=>L.polyline(x.g,{color:'#8A8178',weight:4,opacity:.55,interactive:false}).addTo(all));
+ const g=walkG||s.g;cur[0].setLatLngs(g);cur[1].setLatLngs(g).setStyle({color:s.m==='tram'?'#9B1C22':s.m==='metro'?'#D9A400':'#1A73E8',dashArray:s.m==='walk'?'1 10':null});
+ pin.setLatLng(walkEnd()?s.to:s.g[0]).setIcon(L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[20,20]}));live();drawCars();near()}
+let shown='';function flap(v,u){$('un').textContent=u||'';v=String(v);if(v===shown)return;const old=shown.padStart(v.length);$('dg').innerHTML=[...v].map((c,k)=>`<i class="${/[.]/.test(c)?'p ':''}${old[k]!==c?'f':''}">${c}</i>`).join('');shown=v}
+const fmin=n=>n==null?flap('--','min'):n<1?flap('YA',''):flap(n,'min'),fdist=m=>m<1000?flap(Math.max(10,Math.round(m/10)*10),'metros'):flap((m/1000).toFixed(1),'km'),mn=t=>Math.max(0,Math.floor((t-Date.now())/60000));
+function live(){const s=S();$('chk').style.display=s.m==='tram'?'':'none';let nx='',no='';
+ if(s.m==='tram'){if(!on){const g=goodCars(),f=g[0],b=badPreds.filter(p=>p.t>Date.now()-25000)[0];fmin(f?mn(f.t):null);
+   nx=f?`${f.id?`Tranvía <b>${f.id}</b>${cars[f.id]&&!isGood(f.id)?'. Primero pasa para Exhibition y da la vuelta':''}. `:''}${g[1]?'Después en '+g.slice(1,3).map(p=>mn(p.t)).join(' y ')+' min.':''}`:okAt?'El TTC no da hora ahora. Mirá la pantalla de la parada.':'Buscando el próximo…';
+   no=b&&f&&b.t<f.t?`✕ Antes pasa un <b>${s.bad}</b>${b.id?' ('+b.id+')':''}. Dejalo ir.`:`✕ No tomés el <b>${s.bad}</b>.`;if(s.back)no+=` Tampoco el 509 que dice <b>${s.back}</b>.`}
+  else if(!off()&&mine&&cars[mine]){const d=m2(cars[mine].p,s.to);fdist(d);nx=d<350?'<b>Preparate para bajar.</b>':`Vas bien en el <b>${mine}</b>.`}else me?fdist(m2(me,s.to)):flap('--','')}
+ else if(s.m==='metro'){const m=metro&&metro.length?metro:null;if(on){flap('2','paradas');nx=`La primera parada tiene que ser <b>${s.ok1}</b>.`;no=`✕ Si ves <b>${s.bad1}</b>, bajate y tomá el del otro andén.`}
+  else{fmin(m?m[0]:null);nx=m?(m[1]!=null?'Después en '+m.slice(1,3).join(' y ')+' min.':''):okAt?'El TTC no da hora ahora. Mirá la pantalla del andén.':'Buscando el próximo…';no=`✕ No tomés el que dice <b>${s.bad}</b>. También es amarillo, pero va al revés.`}}
+ else me?fdist(m2(me,s.to)):flap('--','');
+ if($('nx').innerHTML!==nx)$('nx').innerHTML=nx;if($('no').innerHTML!==no)$('no').innerHTML=no;check();
+ const a=okAt?Math.round((Date.now()-okAt)/1000):0,st=$('st'),ride=s.m!=='walk'&&!(s.m==='metro'&&on);st.className=ride&&okAt?(a>45?'s':'v'):'';st.textContent=ride&&okAt?(a>45?`Sin datos hace ${a} s`:'En vivo'):`${i+1} de ${VIAJES[trip].s.length}`}
 function check(){const s=S(),r=$('res'),v=$('num2').value.trim();r.className='';r.innerHTML='';if(s.m!=='tram'||v.length<4||off())return;const c=cars[v],p=preds.find(x=>x.id===v);
- if(isGood(v)){r.className='bx ok';r.innerHTML=`✅ <b>Sí, es este.</b> ${s.line} a ${s.sign}.`;if(mine!==v){mine=v;save();drawCars();if(on)live()}return}
+ if(isGood(v)){r.className='ok';r.innerHTML=on?'':`✓ <b>Sí, es este.</b> Subite.`;if(mine!==v){mine=v;save();drawCars();if(on)live()}return}
  if(mine){mine='';save()}
- if(!c){r.className='bx in';r.textContent=okAt?`No encuentro el ${v} en estas rutas. Subite solo si dice ${s.line} y ${s.sign}.`:'Cargando los tranvías…';return}
- r.className='bx no';r.innerHTML=c.line!==s.line?`❌ <b>No es este.</b> Es un ${c.line}.${on?' Bajate en la próxima parada.':''}`:`❌ <b>Ahora va para el otro lado.</b>${p?` Ese vuelve a tu parada en ${mins(p.t)}.`:''}${on?' Bajate en la próxima y cruzá.':''}`;if(on)vib('bad'+v)}
+ if(!c){r.className='';r.textContent=okAt?`No encuentro el ${v} en estas rutas. Subite solo si dice ${s.line} y ${s.sign}.`:'Cargando los tranvías…';return}
+ r.className='no';r.innerHTML=c.line!==s.line?`✕ <b>No es este.</b> Es un ${c.line}.${on?' Bajate en la próxima parada.':''}`:`✕ <b>Ahora va para el otro lado.</b>${p?` Ese vuelve a tu parada en ${mins(p.t)}.`:''}${on?' Bajate en la próxima y cruzá.':''}`;if(on)vib('bad'+v)}
 function drawCars(){const s=S(),tram=s.m==='tram';Object.keys(carM).forEach(k=>{if(!tram||!cars[k]){carM[k].remove();delete carM[k]}});if(!tram)return;
- const nx=goodCars()[0];Object.values(cars).forEach(c=>{const g=isGood(c.id),html=`<div class="car${g?' g':nx&&nx.id===c.id?' n':''}${c.id===mine||(!on&&nx&&nx.id===c.id)?' mine':''}">${c.line}<br>${c.id}</div>`,ic=L.divIcon({className:'',html,iconSize:[0,0]});
+ const nx=goodCars()[0];Object.values(cars).forEach(c=>{const g=isGood(c.id),html=`<div class="car${g?' g':nx&&nx.id===c.id?' n':''}${c.id===mine||(!on&&nx&&nx.id===c.id)?' mine':''}">${c.line} · ${c.id}</div>`,ic=L.divIcon({className:'',html,iconSize:[0,0]});
   if(carM[c.id]){carM[c.id].setLatLng(c.p);if(carM[c.id]._h!==html)carM[c.id].setIcon(ic)}else carM[c.id]=L.marker(c.p,{icon:ic,interactive:false}).addTo(map);carM[c.id]._h=html;carM[c.id].setZIndexOffset(g?1000:0)})}
-function near(){const s=S(),w=$('warn');w.className='';w.innerHTML='';if(!me){$('dist').textContent='';return}
- const fresh=Date.now()-meT<30000&&accM<80,tgt=s.m==='walk'||on?s.to:s.g[0],d=m2(me,tgt);$('dist').textContent=fresh?(s.m==='walk'?'Te falta ':on?'Te bajás a ':'Parada a ')+fm(d):'GPS débil';
+function near(){const s=S(),w=$('warn');w.className='';w.innerHTML='';if(!me)return;
+ const fresh=Date.now()-meT<30000&&accM<80,tgt=s.m==='walk'||on?s.to:s.g[0],d=m2(me,tgt);if(s.m==='walk')fdist(d);
  if(!fresh)return;
- if(s.m==='walk'){if(d<40){w.className='bx ok';w.innerHTML='<b>Llegaste.</b>';vib('w'+trip+i)}else if(d<5000&&lineDist(me,walkG||s.g)>45&&Date.now()-reT>20000)reroute()}
- else if(s.m==='tram'&&on){if(off()){if($('live').innerHTML)live();w.className='bx no';w.innerHTML='<b>Te estás saliendo de la ruta.</b> Bajate en la próxima parada y tocá «‹» para ver el que sigue.';vib('off'+trip+i)}else if(d<160){w.className='bx ok';w.innerHTML=`<b>Bajate en esta parada: ${s.off}.</b>`;vib('on'+trip+i)}}}
+ if(s.m==='walk'){if(d<40){w.className='ok';w.innerHTML='<b>Llegaste.</b>';vib('w'+trip+i)}else if(d<5000&&lineDist(me,walkG||s.g)>45&&Date.now()-reT>20000)reroute()}
+ else if(s.m==='tram'&&on){if(off()){live();w.className='no';w.innerHTML='<b>Te estás saliendo de la ruta.</b> Bajate en la próxima parada y tocá la flecha para ver el que sigue.';vib('off'+trip+i)}else if(d<160){w.className='ok';w.innerHTML=`<b>Bajate en esta parada: ${s.off}.</b>`;vib('on'+trip+i)}}}
 async function reroute(){reT=Date.now();const id=gen,s=S();try{const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${me[1]},${me[0]};${s.to[1]},${s.to[0]}?overview=full&geometries=geojson`).then(r=>r.json());if(id!==gen)return;walkG=r.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);walkG.push(s.to);cur.forEach(l=>l.setLatLngs(walkG))}catch(e){}}
 const J=u=>fetch(u,{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const P=(d,ok)=>A(d.predictions).flatMap(q=>A(q.direction)).flatMap(x=>A(x.prediction)).filter(ok).map(x=>({id:x.vehicle||'',t:+x.epochTime})).sort((a,b)=>a.t-b.t);
@@ -104,15 +128,27 @@ let busy=0;async function poll(){const s=S(),id=gen;if(s.m==='walk'||document.hi
   if(q[2].status==='fulfilled')preds=P(q[2].value,x=>s.any||(x.dirTag||'').split('_')[1]===s.dir);if(q[3].status==='fulfilled')badPreds=P(q[3].value,()=>true);if(q[0].status==='fulfilled'&&q[2].status==='fulfilled')okAt=Date.now()}
  }catch(e){}finally{if(busy===id+1)busy=0}
  if(id!==gen)return;live();drawCars();if(firstData&&okAt&&!follow)frame()}
+/* --- lugares --- */
+const plM=PUNTOS.map((p,k)=>L.marker([p.la,p.lo],{icon:L.divIcon({className:'plm',html:`<div class="pl" style="--c:${p.c}">${p.ic}</div>`,iconSize:[38,38]}),title:p.n,alt:p.n,zIndexOffset:-2000}).on('click',()=>openP(k)).addTo(map));
+let pk=-1,showP=true;try{showP=localStorage.getItem('jm:pins')!=='0'}catch(e){}
+function setPins(v){showP=v;map.getContainer().classList.toggle('nopins',!v);$('pins').classList.toggle('on',v);$('pins').setAttribute('aria-pressed',v);try{localStorage.setItem('jm:pins',v?'1':'0')}catch(e){}}
+const mark=k=>plM.forEach((m,x)=>{const e=m.getElement();e&&e.firstChild.classList.toggle('on',x===k);m.setZIndexOffset(x===k?2500:-2000)});
+function openP(k){pk=k;const p=PUNTOS[k],day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(new Date()),q=encodeURIComponent(p.n+' Toronto'),today=day==='2027-01-01';touched=true;follow=false;$('loc').classList.remove('on');
+ const row=(a,b,c)=>`<div class="hr"><span>${a}</span><span class="${c||''}">${b}</span></div>`;
+ $('place').innerHTML=`<div class="ph"><div class="pl" style="--c:${p.c}">${p.ic}</div><div><h2>${p.n}</h2><p>${p.d}</p></div><button id="px" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>${today?row('Hoy',p.h1+(p.s1===0?`. ${p.tel?'Llamá antes':'Revisá su Instagram antes'}`:''),p.s1===1?'o':p.s1===2?'z':''):''}${p.h2&&day<='2027-01-02'?row(today?'Mañana':'Hoy',p.h2):''}${me?row('De acá',fm(m2(me,[p.la,p.lo]))+' en línea recta'):''}<div class="pb"><a href="https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>${p.menu?`<a href="${p.menu}" target="_blank" rel="noopener">Menú</a>`:''}${p.tel?`<a href="tel:${p.tel}">Llamar</a>`:''}</div>`;
+ $('dock').classList.add('pv');$('px').onclick=closeP;mark(k);setTimeout(()=>{const z=Math.max(15,map.getZoom());map.setView(map.unproject(map.project([p.la,p.lo],z).add([0,$('dock').offsetHeight/2-30]),z),z)},30)}
+function closeP(){pk=-1;$('dock').classList.remove('pv');mark(-1)}
+$('pins').onclick=()=>{if(showP){setPins(false);closeP();return}setPins(true);touched=true;follow=false;map.fitBounds(L.latLngBounds(PUNTOS.map(p=>[p.la,p.lo])),pad())};
+const far=()=>map.getContainer().classList.toggle('far',map.getZoom()<15);map.on('zoomend',far);far();setPins(showP);map.on('click',()=>pk>=0&&closeP());
 function msg(t){$('gps').textContent=t;$('gps').style.display=t?'block':'none'}
 let wid=null;function start(){if(!navigator.geolocation){msg('Este navegador no da ubicación. Abrí la página en Safari o Chrome.');return}if(wid!=null)navigator.geolocation.clearWatch(wid);if(!me)msg('Buscando tu ubicación. Tocá «Permitir» si te pregunta.');
- wid=navigator.geolocation.watchPosition(p=>{msg('');me=[p.coords.latitude,p.coords.longitude];meT=Date.now();accM=p.coords.accuracy;meM.setLatLng(me).addTo(map);acc.setLatLng(me).setRadius(accM).addTo(map);if(first){first=false;frame()}else if(follow)map.panTo(me);near()},
+ wid=navigator.geolocation.watchPosition(p=>{msg('');me=[p.coords.latitude,p.coords.longitude];meT=Date.now();accM=p.coords.accuracy;meM.setLatLng(me).addTo(map);acc.setLatLng(me).setRadius(accM).addTo(map);if(first){first=false;frame()}else if(follow)ctr();near()},
  e=>{if(e.code===1)msg('La ubicación está bloqueada. Activala para el navegador en Ajustes y tocá acá.');else if(!me)msg('No encuentro tu ubicación. Tocá acá para reintentar.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
-$('gps').onclick=start;let touched=false;map.on('dragstart zoomstart',e=>{if(e.type==='dragstart'){follow=false;touched=true}});$('loc').onclick=()=>{follow=true;if(me)map.setView(me,Math.max(16,map.getZoom()));else start()};
+$('gps').onclick=start;let touched=false;map.on('dragstart zoomstart',e=>{if(e.type==='dragstart'){follow=false;touched=true;$('loc').classList.remove('on')}});const ctr=()=>{const z=Math.max(16,map.getZoom()),q=map.project(me,z).add([0,$('dock').offsetHeight/2-20]);map.setView(map.unproject(q,z),z)};$('loc').onclick=()=>{follow=true;$('loc').classList.add('on');if(me)ctr();else start()};
 document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>{if(trip!==b.dataset.v){trip=b.dataset.v;cars={};go(0)}});
-$('num2').oninput=()=>{$('num2').value=$('num2').value.replace(/\D/g,'');if($('num2').value.length<4&&mine){mine='';save();drawCars()}check();if($('num2').value.length===4)$('num2').blur()};
+$('num2').oninput=()=>{$('num2').value=$('num2').value.replace(/\D/g,'');$('card').classList.remove('min');if($('num2').value.length<4&&mine){mine='';save();drawCars()}check();if($('num2').value.length===4)$('num2').blur()};
 $('next').onclick=()=>{const s=S();if(s.m!=='walk'&&!on){on=true;save();draw();frame()}else go(i===VIAJES[trip].s.length-1?0:i+1)};$('prev').onclick=()=>{if(on){on=false;mine='';$('num2').value='';save();draw();frame()}else if(i)go(i-1)};
 async function wake(){try{await navigator.wakeLock.request('screen')}catch(e){}}document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();start();poll()}});
-if(mine)$('num2').value=mine;let H=0;new ResizeObserver(()=>{const h=$('map').clientHeight;if(Math.abs(h-H)<2)return;H=h;map.invalidateSize({animate:false});if(!follow&&!touched)frame()}).observe($('map'));draw();frame();poll();start();wake();setInterval(poll,12000);setInterval(()=>{live();near()},5000);
+if(mine)$('num2').value=mine;let H=0;new ResizeObserver(()=>{const h=$('dock').offsetHeight;if(Math.abs(h-H)<3)return;H=h;document.documentElement.style.setProperty('--dk',h+14+'px');if(!follow&&!touched)frame()}).observe($('dock'));$('grab').onclick=()=>$('card').classList.toggle('min');draw();frame();poll();start();wake();setInterval(poll,12000);setInterval(()=>{live();near()},5000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
